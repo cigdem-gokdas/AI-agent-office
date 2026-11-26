@@ -95,7 +95,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Tarayıcıda **http://127.0.0.1:5175** adresini açın. Sayfa 2D modda açılır; üst bardaki **3D** düğmesiyle ağaç evlere geçebilirsiniz. Bir odaya veya periye tıklayınca ajan kartı açılır; 3D'de fareyle sürükleyerek odayı döndürebilir, tekerlekle yakınlaşabilirsiniz. **Esc** genel bakışa döner.
+Tarayıcıda **http://127.0.0.1:5175** adresini açın. Sayfa 2D modda açılır; üst bardaki **3D** düğmesiyle ağaç evlere geçebilirsiniz. Bir odaya veya periye tıklayınca oda seçilir; altında çıkan **Kartı aç** düğmesiyle ajan kartını açabilirsiniz. 3D'de fareyle sürükleyerek odayı döndürebilir, tekerlekle yakınlaşabilirsiniz. **Esc** genel bakışa döner.
 
 GitHub Pages yayını yok; bu komut özel ajanları başlatmaz ve internete bağlanmaz. Her şey sentetik demo verisiyle, bilgisayarınızda çalışır.
 

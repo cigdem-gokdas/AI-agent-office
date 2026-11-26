@@ -26,3 +26,50 @@
 /* Task 10.5: one coherent sunlit woodland company. */
 .cinematic-horizon{filter:saturate(1.04) brightness(.9)}.cinematic-haze{opacity:.42}.cinematic-vignette{background:radial-gradient(ellipse at 48% 45%,transparent 42%,#1b3b3930 100%)}.inspector{background:linear-gradient(135deg,#f8eddae3,#e8ede1d9);border-color:#fff5da99;backdrop-filter:blur(24px);box-shadow:0 18px 60px #183f3f33;color:#51685b}.inspector h2{font-size:40px;color:#3c5a4f;margin-top:14px}.inspector .eyebrow{color:#8d967e}.role-copy{color:#667f70;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.room-title{color:#8d956e;font-size:17px}.inspector-section summary{font:16px var(--serif);color:#536e5c;cursor:pointer;list-style-position:inside;line-height:1.8}.inspector-section summary>span{float:right;font:12px -apple-system,sans-serif;padding-top:5px}.inspector-section[open] summary{margin-bottom:16px}.resident-at-a-glance{display:grid;grid-template-columns:1fr 1.2fr;border-block:1px solid #78987833;margin:18px 0 0;padding:13px 0;gap:14px}.resident-at-a-glance small{font-size:12px;letter-spacing:1px;display:block;color:#8b9b85}.resident-at-a-glance strong{font:16px var(--serif);color:#5b715e;display:block;margin-top:7px}.approval-whisper{font-size:12px;color:#7a8d71;width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 0;margin-bottom:4px}.inspector-tabs button[aria-pressed=true]{background:#9eaf8c33;color:#4f6e57}.primary-button{background:linear-gradient(110deg,#718f77,#a3aa81);color:#fff7e6}.execution-status{color:#60745e;background:#9bac8b1a}.inspector dt{color:#899a82}.inspector dd{color:#4f6858}.world-identity{background:linear-gradient(135deg,#243f3dbb,#44695155)}.room-label{background:#fff1d9e8;border-color:#eedfb9;color:#6b745b;box-shadow:0 4px 18px #263d3038}.room-label.is-selected{background:#fff5df;border-color:#d4bb7c}.world-location{color:#fff6db}.inspector-host{bottom:100px}.inspector-section{padding:14px 0}.inspector-content>.eyebrow:first-child{margin-top:8px}.animation-lab{height:100dvh;position:relative;overflow:hidden;background:#456d65}.lab-scenery{position:absolute;inset:0;background:linear-gradient(#435f6833,#54775b66),url('/assets/art105/kingdom.webp') center/cover;filter:blur(4px)}.animation-lab>section{position:absolute;top:25px;left:25px;max-width:350px;padding:22px;background:#f7ecdce8;backdrop-filter:blur(16px);border-radius:18px;color:#466250;display:flex;gap:16px;flex-direction:column}.animation-lab h1{font:28px var(--serif)}.animation-lab p{font-size:12px;letter-spacing:1px}.animation-lab label,.animation-lab button,.animation-lab small,.animation-lab a{font-size:12px}.animation-lab select{color:#446451;background:#fff3df;border-radius:6px;padding:7px;text-transform:capitalize}.animation-lab button{border:1px solid #9cab8844;padding:10px;border-radius:8px;background:#d7e2c6}.animation-lab small{font-size:12px;line-height:1.7}
 @media(max-width:759px){.cinematic-horizon{filter:saturate(.92) brightness(.8)}.inspector h2{font-size:31px}.inspector-host{bottom:83px}.resident-at-a-glance{margin-top:10px;padding:9px 0}.resident-at-a-glance small{font-size:12px}.resident-at-a-glance strong{font-size:14px}.animation-lab>section{max-width:calc(100% - 26px);top:13px;left:13px;padding:15px;gap:9px}}
+
+/* Quieter room labels: small dark pills that sit on the scene instead of covering it. */
+.room-label {
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--paper-100) 22%, transparent);
+  background: color-mix(in srgb, var(--night-800) 62%, transparent);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--night-800) 25%, transparent);
+  color: var(--paper-100);
+  font-size: 11px;
+  letter-spacing: .2px;
+}
+.room-label .tiny-star { display: none; }
+.room-label .status-dot { width: 5px; height: 5px; }
+.room-label:hover,
+.room-label.is-selected {
+  background: color-mix(in srgb, var(--night-800) 82%, transparent);
+  border-color: var(--gold-200);
+  color: var(--paper-50);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--gold-200) 25%, transparent);
+}
+@media (min-width: 1800px) { .room-label { font-size: 12px; padding: 4px 10px; } }
+@media (max-width: 1100px) { .room-label { font-size: 10.5px; padding: 2px 7px; gap: 4px; } }
+
+/* Explicit "open the agent card" chip shown under a selected room. */
+.open-card-chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  z-index: 4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-200);
+  background: color-mix(in srgb, var(--paper-100) 94%, transparent);
+  color: var(--night-700);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--night-800) 30%, transparent);
+  animation: open-card-in .18s ease-out;
+}
+.open-card-chip:hover { background: var(--paper-50); }
+.open-card-chip:focus-visible { outline: 2px solid var(--gold-200); outline-offset: 2px; }
+.lite-open-card { left: 50%; bottom: 12%; top: auto; transform: translateX(-50%); }
+@keyframes open-card-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .open-card-chip { animation: none; } }

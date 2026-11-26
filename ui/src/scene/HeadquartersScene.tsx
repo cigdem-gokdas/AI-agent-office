@@ -26,7 +26,7 @@ import { HelperStations, helperPosition } from './Helpers';
 
 const Atelier = memo(function Atelier({ agent, index, working, animate, now }: { agent: AgentSnapshot; index: number; working: boolean; animate: boolean; now: number }) {
   const selected = useHeadquarters(state => state.selected), focused = useHeadquarters(state => state.focused), snapshot = useHeadquarters(state => state.snapshot);
-  const inspect = useHeadquarters(state => state.inspect);
+  const focusRoom = useHeadquarters(state => state.focusRoom);
   const design = roomDesign(agent.id, index), central = agent.id === 'coordinator';
   const room = useRef<Group>(null), [hover, setHover] = useState(false);
   const approvals = snapshot.approvals?.some(item => item.agent === agent.id && item.status === 'pending');
@@ -37,7 +37,7 @@ const Atelier = memo(function Atelier({ agent, index, working, animate, now }: {
     room.current.position.y += ((hover && animate ? .045 : 0) - room.current.position.y) * Math.min(1, delta * 6);
   });
   useEffect(() => () => { document.body.style.cursor = ''; }, []);
-  return <group name={`room:${agent.id}`} position={design.position} onClick={event => { event.stopPropagation(); inspect(agent.id); }} onPointerOver={event => { event.stopPropagation(); setHover(true); document.body.style.cursor = 'pointer'; }} onPointerOut={() => { setHover(false); document.body.style.cursor = ''; }}>
+  return <group name={`room:${agent.id}`} position={design.position} onClick={event => { event.stopPropagation(); focusRoom(agent.id); }} onPointerOver={event => { event.stopPropagation(); setHover(true); document.body.style.cursor = 'pointer'; }} onPointerOut={() => { setHover(false); document.body.style.cursor = ''; }}>
     <group ref={room}>
       <group scale={[1.14, 1, 1.14]}>
       <RoomArchitecture id={agent.id} color={design.color} selected={selected === agent.id} hover={hover} />
@@ -50,7 +50,7 @@ const Atelier = memo(function Atelier({ agent, index, working, animate, now }: {
       <Block position={[.4, .9, .65]} scale={[.32, .015, .24]} color="#f5dfbd" rotation={-.1} />
       <Lantern position={[-.7, 1.17, .35]} />
       </group>
-      <group position={DESK_RESIDENT_POSITION} rotation={[0, -.1, 0]} onClick={event => { event.stopPropagation(); inspect(agent.id, 'agent'); }}>
+      <group position={DESK_RESIDENT_POSITION} rotation={[0, -.1, 0]} onClick={event => { event.stopPropagation(); focusRoom(agent.id); }}>
         <FairyResident id={agent.id} animate={animate} working={working} />
       </group>
       <HelperStations agent={agent} now={now} animate={animate} color={design.color} />
@@ -179,8 +179,9 @@ function ResourceLifetime({ onLost, onRestored }: { onLost(): void; onRestored()
   return null;
 }
 export default function HeadquartersScene({ now }: { now: number }) {
-  const { snapshot, selected, focused, inspect, inspectHelper, reducedMotion, cameraMoving, quality } = useHeadquarters();
+  const { snapshot, selected, focused, inspect, focusRoom, inspectHelper, reducedMotion, cameraMoving, quality, panelOpen } = useHeadquarters();
   const [labels, setLabels] = useState<LabelPosition[]>([]), [visible, setVisible] = useState(!document.hidden);
+  const focusedLabel = labels.find(label => !label.parent && label.id === focused && label.visible);
   const onProject = useCallback((next: LabelPosition[]) => setLabels(next), []);
   // WebGL context recovery: remount the Canvas (new renderer + resources) when a lost context is restored or not restored in time.
   const [canvasKey, setCanvasKey] = useState(0), [gaveUp, setGaveUp] = useState(false), failures = useRef<number[]>([]), recovery = useRef<number>(0);
@@ -205,7 +206,7 @@ export default function HeadquartersScene({ now }: { now: number }) {
       <Suspense fallback={null}><Village now={now} animate={animate} /><BakeShadows /></Suspense>
       <ResourceLifetime onLost={onLost} onRestored={remount} /><Effects quality={quality} /><BackgroundReset /><ViewControls /><PerformanceSampler active={animate} /><RenderCadence active={animate} /><LabelProjection agents={snapshot.agents} onProject={onProject} />
     </Canvas>
-    <div className="projected-room-labels" data-assets-ready={!assetsLoading} data-camera-moving={cameraMoving} data-view={focused ? 'focused' : 'overview'}>{labels.filter(label => label.visible).map(label => <button key={`${label.parent || ''}:${label.id}`} className={`room-label ${label.parent ? 'helper-label' : selected === label.id ? 'is-selected' : ''}`} style={{ left: label.x, top: label.y }} onClick={() => label.parent ? inspectHelper(label.parent, label.id) : inspect(label.id)} aria-label={label.parent ? `Inspect companion ${label.id}` : `Inspect ${label.name}'s room`} aria-pressed={!label.parent && focused === label.id}><span className="status-dot" /><span>{label.name}</span><span className="tiny-star">{label.parent ? '☾' : '✧'}</span></button>)}</div>
+    <div className="projected-room-labels" data-assets-ready={!assetsLoading} data-camera-moving={cameraMoving} data-view={focused ? 'focused' : 'overview'}>{labels.filter(label => label.visible).map(label => <button key={`${label.parent || ''}:${label.id}`} className={`room-label ${label.parent ? 'helper-label' : selected === label.id ? 'is-selected' : ''}`} style={{ left: label.x, top: label.y }} onClick={() => label.parent ? inspectHelper(label.parent, label.id) : focused === label.id ? inspect(label.id) : focusRoom(label.id)} aria-label={label.parent ? `Inspect companion ${label.id}` : `Inspect ${label.name}'s room`} aria-pressed={!label.parent && focused === label.id}><span className="status-dot" /><span>{label.name}</span><span className="tiny-star">{label.parent ? '☾' : '✧'}</span></button>)}{focusedLabel && !panelOpen && <button className="open-card-chip" style={{ left: focusedLabel.x, top: focusedLabel.y + 30 }} onClick={() => inspect(focusedLabel.id)}>Kartı aç</button>}</div>
     {assetsLoading && <div className="asset-loading" role="status">Opening local scenery…</div>}
     {focused && <div className="focus-room-title">Drag to orbit this room · Scroll to approach · Right-drag to pan</div>}
   </SceneBoundary>;

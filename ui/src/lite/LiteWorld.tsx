@@ -43,7 +43,7 @@ export function HelperSprite({ active }: { active: boolean }) {
 }
 
 export const LiteWorld = memo(function LiteWorld({ now }: { now: number }) {
-  const { snapshot, focused, inspect, inspectHelper, resetView } = useHeadquarters();
+  const { snapshot, focused, panelOpen, inspect, focusRoom, inspectHelper, resetView } = useHeadquarters();
   return <section className="lite-world" aria-label="2D Lite peri karargâhı">
     <picture className="lite-backdrop" aria-hidden="true"><source media="(max-width: 759px)" type="image/webp" srcSet="/assets/art105/kingdom-mobile.webp" /><source type="image/webp" srcSet="/assets/art105/kingdom.webp" /><img src="/assets/art105/kingdom.jpg" alt="" decoding="async" draggable={false} /></picture>
     <div className="lite-stage" onDoubleClick={event => { if (event.target === event.currentTarget) resetView(); }}>
@@ -56,13 +56,14 @@ export const LiteWorld = memo(function LiteWorld({ now }: { now: number }) {
         const cardId = `lite-card-${agent.id}`;
         return <article key={agent.id} style={bounds} data-agent={agent.id} data-state={state}
           className={`lite-room ${agent.id === 'coordinator' ? 'lite-ceo' : ''} ${focused === agent.id ? 'lite-selected' : ''}`}>
-          <button className="lite-room-enter" onClick={() => inspect(agent.id)} aria-describedby={cardId}
+          <button className="lite-room-enter" onClick={() => focused === agent.id ? inspect(agent.id) : focusRoom(agent.id)} aria-describedby={cardId}
             aria-label={`${agent.name} odasını incele · ${stateLabel[state]}`} aria-pressed={focused === agent.id}>
             <span className="lite-sign">{agent.name}</span>
             <span className="lite-halo" aria-hidden="true" />
             <LiteFairy id={agent.id} active={working} state={state} />
             <span className="lite-status" aria-hidden="true"><span className="lite-pip" />{stateLabel[state]}</span>
           </button>
+          {focused === agent.id && !panelOpen && <button className="open-card-chip lite-open-card" onClick={() => inspect(agent.id)}>Kartı aç</button>}
           <div className="lite-card" id={cardId} role="tooltip">
             <strong>{agent.name}</strong><span className="lite-card-state"><span className="lite-pip" />{stateLabel[state]}</span>
             <p>{agent.role}</p>

@@ -25,13 +25,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 8935,
-      "sha256": "9eeac787eaf70d18919b18808e9f21697e33f2f4195bdbc399a2d9e525a7870b"
+      "bytes": 9002,
+      "sha256": "bb2ec75d564f7eab0ec65ac8e71886b9f0daee1b4548db592a287d350cf70ce7"
     },
     {
       "path": "docs/images/2d-agent-card.webp",
-      "bytes": 270612,
-      "sha256": "0baa8cb50d7c727b850aa00ab61267c71e976c4a0fe2428c215f85c48096a8df"
+      "bytes": 268828,
+      "sha256": "3672019cf0749727e4d283da8d948793b8c613dfb6ddbe7b09640850672a8bc7"
     },
     {
       "path": "docs/images/2d-working.webp",
@@ -40,28 +40,28 @@
     },
     {
       "path": "docs/images/2d-world.webp",
-      "bytes": 307644,
-      "sha256": "80baea0adee22e473a422c51cdd1c15fe4171bd152ff585aa4f99b572193ca85"
+      "bytes": 307458,
+      "sha256": "1d54a99ea7d155b7117d9f645c36a12cc2dba44a58619a7679420d422ea4c5a8"
     },
     {
       "path": "docs/images/3d-overview.webp",
-      "bytes": 437396,
-      "sha256": "0f691cbcd41ef432c3115c733cbcfafb1d120c41ebbea6df7644d09ba81feba3"
+      "bytes": 442330,
+      "sha256": "9535a015af7e6fa347f898ade34bdf8da1bcf0c6aef6f8208f8fcebda1dd5b6e"
     },
     {
       "path": "docs/images/3d-room-gallery.webp",
-      "bytes": 278650,
-      "sha256": "f581a71d3b739cfb6c66141ac0d7bf3bb2ce687150e1b21424de2fdd7169989e"
+      "bytes": 328226,
+      "sha256": "5b9c70cbfafca35781118f2d290168a0bb435ca52f33d481640db0a70f941ca6"
     },
     {
       "path": "docs/images/3d-room-library.webp",
-      "bytes": 261796,
-      "sha256": "b539da110f72721b2f4347e7bb178c71832b426f7ec24a0671fb596855be617c"
+      "bytes": 329738,
+      "sha256": "ebab76d05a970cdfd2e9c25193eeb908e190859b1b3e5033e547e4bd34e78945"
     },
     {
       "path": "docs/images/3d-room-studio.webp",
-      "bytes": 240410,
-      "sha256": "2ea2c5cbad95bc0a4f7f3c338966e6ddf2b1aeae21eccc349d8edabff8e5a990"
+      "bytes": 297392,
+      "sha256": "edb564f09a33b96ecd0cbfa377e22fafd7d688d34685def5ba1f4939cea84d5b"
     },
     {
       "path": "docs/images/3d-working-overview.webp",
@@ -156,7 +156,7 @@
     {
       "path": "ui/ASSETS.json",
       "bytes": 16907,
-      "sha256": "81a549e3733051219dc004f61ba60d2748afff6401c71e57841e96c53f105001"
+      "sha256": "08d2cba9c8225c4710f639b948cb9bbbd9db11d8b16b78f5e5a97801c9f0c810"
     },
     {
       "path": "ui/README.md",

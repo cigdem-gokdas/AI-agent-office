@@ -253,37 +253,37 @@
     },
     {
       "path": "docs/images/2d-agent-card.webp",
-      "sha256": "0baa8cb50d7c727b850aa00ab61267c71e976c4a0fe2428c215f85c48096a8df",
+      "sha256": "3672019cf0749727e4d283da8d948793b8c613dfb6ddbe7b09640850672a8bc7",
       "origin": "Screenshot of this repository's public demo build (synthetic data only)",
       "rights": "Published at owner request; not claimed third-party CC0"
     },
     {
       "path": "docs/images/2d-world.webp",
-      "sha256": "80baea0adee22e473a422c51cdd1c15fe4171bd152ff585aa4f99b572193ca85",
+      "sha256": "1d54a99ea7d155b7117d9f645c36a12cc2dba44a58619a7679420d422ea4c5a8",
       "origin": "Screenshot of this repository's public demo build (synthetic data only)",
       "rights": "Published at owner request; not claimed third-party CC0"
     },
     {
       "path": "docs/images/3d-overview.webp",
-      "sha256": "0f691cbcd41ef432c3115c733cbcfafb1d120c41ebbea6df7644d09ba81feba3",
+      "sha256": "9535a015af7e6fa347f898ade34bdf8da1bcf0c6aef6f8208f8fcebda1dd5b6e",
       "origin": "Screenshot of this repository's public demo build (synthetic data only)",
       "rights": "Published at owner request; not claimed third-party CC0"
     },
     {
       "path": "docs/images/3d-room-gallery.webp",
-      "sha256": "f581a71d3b739cfb6c66141ac0d7bf3bb2ce687150e1b21424de2fdd7169989e",
+      "sha256": "5b9c70cbfafca35781118f2d290168a0bb435ca52f33d481640db0a70f941ca6",
       "origin": "Screenshot of this repository's public demo build (synthetic data only)",
       "rights": "Published at owner request; not claimed third-party CC0"
     },
     {
       "path": "docs/images/3d-room-library.webp",
-      "sha256": "b539da110f72721b2f4347e7bb178c71832b426f7ec24a0671fb596855be617c",
+      "sha256": "ebab76d05a970cdfd2e9c25193eeb908e190859b1b3e5033e547e4bd34e78945",
       "origin": "Screenshot of this repository's public demo build (synthetic data only)",
       "rights": "Published at owner request; not claimed third-party CC0"
     },
     {
       "path": "docs/images/3d-room-studio.webp",
-      "sha256": "2ea2c5cbad95bc0a4f7f3c338966e6ddf2b1aeae21eccc349d8edabff8e5a990",
+      "sha256": "edb564f09a33b96ecd0cbfa377e22fafd7d688d34685def5ba1f4939cea84d5b",
       "origin": "Screenshot of this repository's public demo build (synthetic data only)",
       "rights": "Published at owner request; not claimed third-party CC0"
     },
