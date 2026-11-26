@@ -1,6 +1,6 @@
 {
   "scope": "Reviewed public components plus sanitized fairy UI and pinned CC0/project-generated assets; no private runtime or history",
-  "base_commit": "de160eb",
+  "base_commit": "036b954",
   "manifest_self_excluded": true,
   "files": [
     {
@@ -15,18 +15,18 @@
     },
     {
       "path": "EXCLUSIONS.md",
-      "bytes": 1781,
-      "sha256": "e18c8278121523dbc789690945910eea0fd07390a038916e0a82765e7fcd7ecc"
+      "bytes": 2916,
+      "sha256": "a7c30b8c9a4412d5c1dba80338fcbecab9ccb15c0a4acee20f6a5bf18d7d8cf1"
     },
     {
       "path": "PUBLIC_REVIEW.md",
-      "bytes": 6225,
-      "sha256": "ef9e9e169c7513b32281baefb58515990b07236d48a907eeca5156f7e7bae3ba"
+      "bytes": 9015,
+      "sha256": "38c31bf0b8cfe2a23d7d9ad76ba6978247d2e4de6c1b0fc51e2184017d51ff5c"
     },
     {
       "path": "README.md",
-      "bytes": 4926,
-      "sha256": "37e682f1ec0e1a5406c27f28865ef682b6d009ce26f961e9abe6813fbbb3ce18"
+      "bytes": 6063,
+      "sha256": "319790827f69f9a1934b59f9fbdfc8a37c7d86566189e9f886fd11dedfb0c5fe"
     },
     {
       "path": "frontend/components/OwnerControls.tsx",
@@ -115,8 +115,8 @@
     },
     {
       "path": "ui/README.md",
-      "bytes": 1816,
-      "sha256": "7c662a4b2d085f551bc1fd1af1c13d58f2c1134f77110963ab3727e802acebd0"
+      "bytes": 2359,
+      "sha256": "a0f4a596f99341ebbf667b413d3eb6ba7629e5a77259f64282f36ee4691368ff"
     },
     {
       "path": "ui/index.html",
@@ -275,8 +275,18 @@
     },
     {
       "path": "ui/src/App.tsx",
-      "bytes": 7289,
-      "sha256": "b9345c1517095db84af5ab15e3c59a375cb60e6b7c7f137e69298307c8a5ef97"
+      "bytes": 4985,
+      "sha256": "34b29211cd55a0669b5438a85bc6cf23f0ac5c8ba49c7a1a44d7f908c52aa981"
+    },
+    {
+      "path": "ui/src/components/AgentPanel.tsx",
+      "bytes": 7236,
+      "sha256": "2b2cef2ed144ecd7ce15e32065484094936fba9f3c277f9ea9f57d768ff8c564"
+    },
+    {
+      "path": "ui/src/components/ChatDrawer.tsx",
+      "bytes": 4004,
+      "sha256": "ff0e0af457d9a8bf1bae6cdc4e45695fe5233a0d5da8c7f0b8e8375ccd4f0bc5"
     },
     {
       "path": "ui/src/components/CinematicBackdrop.tsx",
@@ -287,6 +297,11 @@
       "path": "ui/src/components/FairyPortrait.tsx",
       "bytes": 1919,
       "sha256": "9215ecce565f6b8befe529f95625051d5281d56e279cabd1beb6c659e6923efc"
+    },
+    {
+      "path": "ui/src/components/Header.tsx",
+      "bytes": 2677,
+      "sha256": "efc127cdb496efff24475c2f562f0c4272000a865411e85948fe446fb31a70c9"
     },
     {
       "path": "ui/src/components/Icon.tsx",
@@ -302,6 +317,16 @@
       "path": "ui/src/components/OwnerControls.tsx",
       "bytes": 345,
       "sha256": "fd8cb7591a5659cb1005694849d1f1bd3b6eea1a7447bc12dff17045361dd88d"
+    },
+    {
+      "path": "ui/src/components/SafeMarkdown.tsx",
+      "bytes": 2944,
+      "sha256": "655c01b4cb86f9ecfbc01e3da8e0e822d880ab16d02f3a30e542978bd30c9338"
+    },
+    {
+      "path": "ui/src/data/agentProfiles.ts",
+      "bytes": 2289,
+      "sha256": "fd0b622a20dd747310ff55d29e40878698eccfb9f78e474a6027fdf0b866cdad"
     },
     {
       "path": "ui/src/data/catalog.ts",
@@ -320,13 +345,23 @@
     },
     {
       "path": "ui/src/data/types.ts",
-      "bytes": 3227,
-      "sha256": "c4ada156fb2fdb33406c7d80eec538d48dd84ade0586f3d0108667a4c9dbe0ec"
+      "bytes": 3350,
+      "sha256": "f43caf434c43ea5f10a6257b90a37ce89817e47f8dca9f7235e15581fafd1270"
     },
     {
       "path": "ui/src/env.d.ts",
       "bytes": 38,
       "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    },
+    {
+      "path": "ui/src/lite/LiteWorld.tsx",
+      "bytes": 7522,
+      "sha256": "28890dd3612fbb63c85463e69007ca1ff0c09cfa9b8d00989f941e46ed2a4f46"
+    },
+    {
+      "path": "ui/src/lite/lite.css",
+      "bytes": 8238,
+      "sha256": "d333c7e77489612227cb278da108eda0e851b74052f9987b2a86ee65a22be05c"
     },
     {
       "path": "ui/src/main.tsx",
@@ -424,19 +459,69 @@
       "sha256": "9dd1dff36b817369117654f311c056722da8d181ae0dc65e6394bc9eea5b328b"
     },
     {
+      "path": "ui/src/state/chat.ts",
+      "bytes": 2142,
+      "sha256": "202ab85e81723d1f12ad984132eaf3f835102a3df604eafc2459d9026c59c310"
+    },
+    {
       "path": "ui/src/state/renderObservations.ts",
       "bytes": 403,
       "sha256": "dce4204acd76a7201160c8e032f92d03bf1fb13fb8fa76c85ea96a371709f9ce"
     },
     {
       "path": "ui/src/state/store.ts",
-      "bytes": 3397,
-      "sha256": "1d70dad29da06e0c1364fa48400d80bfc3474c9ac189184048f8911c262e24cf"
+      "bytes": 3909,
+      "sha256": "903655286e1446be01aac232095ba2d537cf496532dcb010826df20b63ae4f60"
+    },
+    {
+      "path": "ui/src/state/worldMode.ts",
+      "bytes": 446,
+      "sha256": "de5c7514175b214f3ebbd6aa268fd58d51d3ddcc4f93db16d105fed7ca0feff4"
     },
     {
       "path": "ui/src/styles.css",
-      "bytes": 25069,
-      "sha256": "668e085844b8f2e44db98e0fcdf2f5bc8c42dc70f588dd89d8ab07dae5bd0a9d"
+      "bytes": 25241,
+      "sha256": "8106e88f11536dbe9d7c9b9a11411d8edee81d106e32481a9e89763214030f2a"
+    },
+    {
+      "path": "ui/src/styles/agent-panel.css",
+      "bytes": 6751,
+      "sha256": "d58100051e340c965c7ef51da9738697dc6c9ecb7f85af8c9d847ad801c335aa"
+    },
+    {
+      "path": "ui/src/styles/chat.css",
+      "bytes": 5725,
+      "sha256": "2877c1ec6e011aa70bf55198b731fcc3333e57993a807b76e6425c0163ef754b"
+    },
+    {
+      "path": "ui/src/styles/header.css",
+      "bytes": 2615,
+      "sha256": "d7fa8b767eef845f96ecd219c29c94526b637f00985e71b651d5194c8f31ef34"
+    },
+    {
+      "path": "ui/src/styles/tokens.css",
+      "bytes": 3067,
+      "sha256": "2ee59cebef537f9c3c13dfedd62f498b377bc0fba6d66b085af02da082952817"
+    },
+    {
+      "path": "ui/tests/agent-panel.test.tsx",
+      "bytes": 2009,
+      "sha256": "ee210d758ca23e364216eb3e287a512f7192c48baf1e271357d82f5cda430ae4"
+    },
+    {
+      "path": "ui/tests/chat.test.tsx",
+      "bytes": 2095,
+      "sha256": "7a71d27654e12fea5a9ddf0dbc7fd26e8570ead955c496535940587ae6e11f44"
+    },
+    {
+      "path": "ui/tests/lite-world.test.tsx",
+      "bytes": 3403,
+      "sha256": "6549c3ffa32888aeda38bde33c035ce0b4ee8625074dbae8770260102e698e38"
+    },
+    {
+      "path": "ui/tests/markdown.test.tsx",
+      "bytes": 1243,
+      "sha256": "bc0e5d1b054a575dfc48fabf2ff49056d1f94efcd72d3f42fa728b10814e2140"
     },
     {
       "path": "ui/tests/public-ui.test.ts",

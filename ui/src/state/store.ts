@@ -5,6 +5,7 @@ import type { HeadquartersSnapshot } from '../data/types';
 import { runtimeAdapter } from '../data/runtimeAdapter';
 
 import type { WorldQuality } from '../scene/quality';
+import { readWorldMode, saveWorldMode, type WorldMode } from './worldMode';
 
 export type Page = 'headquarters' | 'company' | 'approvals' | 'inbox' | 'usage' | 'memory';
 interface HeadquartersState {
@@ -16,11 +17,14 @@ interface HeadquartersState {
   select(id: string): void; inspect(id: string, detail?: 'room' | 'agent'): void; navigate(page: Page): void; setDraft(text: string): void; saveDraft(): void;
   inspectHelper(parent: string, id: string): void; setPanel(value: boolean): void; setCommand(value: boolean): void;
   setScene(mode: '3d' | 'map'): void; resetView(): void; setReducedMotion(value: boolean): void;
-  clearOperationalSnapshot(): void;
+  clearOperationalSnapshot(): void; closeAgentPanel(): void;
+  worldMode: WorldMode; setWorldMode(mode: WorldMode): void;
   refresh(): Promise<void>;
 }
 const adapter = runtimeAdapter(catalog);
 export const useHeadquarters = create<HeadquartersState>((set, get) => ({
+  worldMode: readWorldMode(), setWorldMode: worldMode => { if (!['lite', '3d'].includes(worldMode)) return; saveWorldMode(worldMode); set({ worldMode, sceneMode: '3d', cameraMoving: true }); },
+  closeAgentPanel: () => set(state => ({ panelOpen: false, focused: null, selectedHelper: null, resetCamera: state.resetCamera + 1, cameraMoving: true })),
   quality: 'balanced', setQuality: quality => { if (['low', 'balanced', 'high'].includes(quality)) set({ quality }); },
   selected: catalog.find(agent => agent.id === 'coordinator')?.id || catalog[0]?.id || '', page: 'headquarters',
   focused: null, detailLevel: 'agent', selectedHelper: null, panelOpen: false, commandOpen: false, cameraMoving: true, sceneMode: '3d', resetCamera: 0, reducedMotion: false,

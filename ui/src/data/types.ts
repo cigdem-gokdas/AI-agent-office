@@ -10,6 +10,8 @@ export type AgentStatus = 'idle' | 'running' | 'blocked' | 'unavailable';
 export interface ObservedMetric { value: number | null; accuracy: 'exact' | 'estimated' | 'unavailable'; source: string }
 export interface AgentSnapshot extends AgentDefinition {
   status: AgentStatus; activeTask: string | null; confirmedRunning: boolean;
+  /** Length of the current verified run in ms, as of the snapshot; null when unknown. */
+  runDurationMs?: number | null;
   input: ObservedMetric; output: ObservedMetric;
   helperObservations?: Record<string, HelperObservation>;
 }

@@ -1,0 +1,347 @@
+/* 2D Lite: a fixed 1600:1000 stage, letterboxed over a blurred copy of the scenery. */
+.mode-lite {
+  background: var(--night-900);
+}
+
+.lite-world {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;
+  color: var(--mist-100);
+  background: var(--night-900);
+}
+
+.lite-backdrop {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  display: block;
+}
+
+.lite-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(16px) brightness(.45) saturate(1.1);
+}
+
+.lite-backdrop,
+.lite-art,
+.lite-dusk {
+  pointer-events: none;
+  user-select: none;
+}
+
+.lite-stage {
+  position: relative;
+  width: min(100cqw, 160cqh);
+  aspect-ratio: 1600 / 1000;
+  container-type: inline-size;
+  box-shadow: 0 0 80px color-mix(in srgb, var(--night-950) 70%, transparent);
+}
+
+.lite-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lite-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Twilight wash so labels stay readable over the bright scenery. */
+.lite-dusk {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--night-900) 62%, transparent), color-mix(in srgb, var(--night-800) 40%, transparent) 45%, color-mix(in srgb, var(--night-950) 70%, transparent));
+  pointer-events: none;
+}
+
+.lite-room {
+  position: absolute;
+}
+
+.lite-room-enter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--paper-300) 18%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--night-900) 38%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+.lite-room-enter:hover,
+.lite-selected .lite-room-enter {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.lite-room-enter:focus-visible {
+  outline: 3px solid var(--gold-400);
+  outline-offset: 2px;
+}
+
+.lite-sign {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  padding: 2px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--gold-400));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--night-900) 86%, transparent);
+  color: var(--paper-100);
+  font-family: var(--serif);
+  font-size: clamp(12px, 1.25cqw, 18px);
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Fairy, halo and status */
+.lite-fairy {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: clamp(40px, 9cqw, 150px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  overflow: visible;
+  animation: lite-breathe 4.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.lite-ceo .lite-fairy {
+  width: clamp(44px, 10cqw, 170px);
+}
+
+.lite-wings {
+  transform-origin: 50px 55px;
+  animation: lite-flutter 3.2s ease-in-out infinite;
+}
+
+.lite-halo {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: clamp(54px, 11cqw, 180px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -10%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--halo, var(--mist-500)) 55%, transparent), transparent 68%);
+  opacity: .55;
+  pointer-events: none;
+}
+
+.lite-room[data-state="idle"] { --halo: var(--mist-300); }
+.lite-room[data-state="working"] { --halo: var(--ok); }
+.lite-room[data-state="waiting"] { --halo: var(--gold-400); }
+.lite-room[data-state="unknown"] { --halo: var(--mist-500); }
+.lite-room[data-state="working"] .lite-halo { opacity: .95; animation: lite-halo 1.8s ease-in-out infinite; }
+.lite-room[data-state="waiting"] .lite-halo { opacity: .9; animation: lite-halo 2.8s ease-in-out infinite; }
+.lite-fairy.is-working { animation: lite-hover 2.4s ease-in-out infinite; }
+.lite-fairy.is-working .lite-wings { animation: lite-flutter .45s ease-in-out infinite alternate; }
+
+.lite-status {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--night-900) 88%, transparent);
+  color: var(--mist-100);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.lite-selected .lite-status,
+.lite-room-enter:hover .lite-status,
+.lite-room-enter:focus-visible .lite-status {
+  display: inline-flex;
+}
+
+.lite-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--halo, var(--mist-500));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--halo, var(--mist-500)) 35%, transparent);
+}
+
+/* Hover / focus card */
+.lite-card {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translate(-50%, 4px);
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 260px;
+  padding: var(--space-3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--paper-100);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .15s, transform .15s, visibility .15s;
+}
+
+.lite-card strong {
+  font-family: var(--serif);
+  font-size: var(--text-md);
+}
+
+.lite-card p {
+  color: var(--ink-soft);
+}
+
+.lite-card small {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.lite-card-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.lite-card .lite-pip {
+  --halo: var(--gold-600);
+}
+
+.lite-room[data-state="working"] > .lite-card .lite-pip { --halo: var(--ok-ink); }
+.lite-room[data-state="idle"] > .lite-card .lite-pip { --halo: var(--ink-soft); }
+
+.lite-room:hover > .lite-card,
+.lite-room:focus-within > .lite-card,
+.lite-helper:hover > .lite-card,
+.lite-helper:focus-within > .lite-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.lite-room:has(.lite-helper:hover) > .lite-card,
+.lite-room:has(.lite-helper:focus-within) > .lite-card {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Helpers */
+.lite-helpers {
+  position: absolute;
+  bottom: 14%;
+  left: 0;
+  right: 0;
+  height: 16%;
+  pointer-events: none;
+}
+
+.lite-helper {
+  position: absolute;
+  bottom: 0;
+  pointer-events: auto;
+}
+
+.lite-helper > button {
+  display: block;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--night-900) 55%, transparent);
+  cursor: pointer;
+}
+
+.lite-helper > button:hover {
+  background: color-mix(in srgb, var(--night-900) 85%, transparent);
+}
+
+.lite-sprite {
+  display: block;
+  width: clamp(22px, 2.6cqw, 40px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.sprite-ear,
+.sprite-body {
+  fill: var(--paper-100);
+  stroke: var(--paper-500);
+  stroke-width: 1;
+}
+
+.sprite-eye { fill: var(--ink); }
+.sprite-eyes-closed { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; stroke-linecap: round; }
+.sprite-z { fill: none; stroke: var(--mist-100); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sprite-spark { fill: var(--gold-400); }
+.lite-sprite.is-working { animation: lite-hop .9s ease-in-out infinite; }
+
+/* HUD tweaks while in Lite: header lives on the dark stage */
+.mode-lite .inspector-host { backdrop-filter: none; }
+
+@keyframes lite-breathe {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) translateY(-2px) scale(1.025); }
+}
+
+@keyframes lite-hover {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-6px); }
+}
+
+@keyframes lite-flutter {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(.78); }
+}
+
+@keyframes lite-halo {
+  0%, 100% { transform: translate(-50%, -10%) scale(1); }
+  50% { transform: translate(-50%, -10%) scale(1.12); }
+}
+
+@keyframes lite-hop {
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lite-fairy,
+  .lite-fairy.is-working,
+  .lite-wings,
+  .lite-fairy.is-working .lite-wings,
+  .lite-halo,
+  .lite-room[data-state] .lite-halo,
+  .lite-sprite.is-working {
+    animation: none;
+  }
+
+  .lite-card {
+    transition: none;
+  }
+}
