@@ -1,7 +1,9 @@
 import { DoubleSide } from 'three';
-import { Block, gold, Lantern, Orb, Ring, Round, Stem } from './Primitives';
+import { Block, gold, Lantern, Orb, Ring, Round, Stem, WindowPane } from './Primitives';
 import { Branch } from './Woodland';
 import { Garland } from './Garland';
+// Front face z of each room's back wall; windows glow warm so rooms read as inhabited at dusk without point lights.
+const windowPlane: Record<string, number> = { library: -1.7, workshop: -1.66, guardian: -1.79, moonlight: -1.55, archive: -1.51, post: -1.58, coordinator: -1.64 };
 export function RoomArchitecture({ id, color, selected, hover }: { id: string; color: string; selected: boolean; hover: boolean }) {
   const broad = ['workshop', 'studio', 'guardian'].includes(id), rectangle = ['library', 'workshop', 'archive', 'post'].includes(id);
   const width = broad ? 5.5 : id === 'library' ? 4.9 : 4.25, radius = broad ? 2.7 : 2.2;
@@ -48,6 +50,7 @@ export function RoomArchitecture({ id, color, selected, hover }: { id: string; c
       {[-1, 1].map(side => <group key={side}><Stem from={[side * 1.75, .1, -.8]} to={[side * 1.75, 2.7, -.8]} color={gold} radius={.075} /><Branch color={gold} radius={.06} points={[[side * 1.75, 2.6, -.8], [side * 1, 3.5, -1], [0, 3.7, -1]]} /></group>)}
       <Block position={[0, 1, -1.7]} scale={[3.5, 1.8, .1]} color="#77586a" /><Ring position={[0, 1.7, -1.6]} radius={.9} vertical color={color} glow={.25} />
     </>}
+    {id in windowPlane && [-1, 1].map(side => <WindowPane key={side} position={[side * (broad ? 1.9 : id === 'moonlight' ? .7 : 1.45), id === 'moonlight' ? 1.0 : 1.45, windowPlane[id]]} />)}
     <group scale={[rectangle || broad ? 1.2 : 1, 1, 1]}><Garland color={color} /></group>
     {[-1, 1].map(side => <Lantern key={side} position={[side * (broad ? 2.35 : 1.85), 1.9, .2]} hanging />)}
   </>;

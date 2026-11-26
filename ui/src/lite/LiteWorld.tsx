@@ -1,7 +1,7 @@
 import { memo, type CSSProperties } from 'react';
 import { useHeadquarters } from '../state/store';
 import { canShowWorking, canShowHelperWorking, type AgentSnapshot, type HeadquartersSnapshot } from '../data/types';
-import { fairyProfile } from '../scene/fairyProfiles';
+import { ChibiFairy } from '../components/ChibiFairy';
 import './lite.css';
 
 export type FairyState = 'working' | 'waiting' | 'idle' | 'unknown';
@@ -15,16 +15,7 @@ export function fairyState(agent: AgentSnapshot, snapshot: HeadquartersSnapshot,
 }
 
 export function LiteFairy({ id, active, state }: { id: string; active: boolean; state?: FairyState }) {
-  const p = fairyProfile(id);
-  return <svg viewBox="0 0 100 100" className={`lite-fairy ${active ? 'is-working' : ''}`} data-state={state} aria-hidden="true">
-    <g className="lite-wings" fill={p.wing} stroke={p.accent}><path d="M47 55Q4 4 9 36Q10 58 45 63Q12 49 18 72Q30 84 47 65M53 55Q96 4 91 36Q90 58 55 63Q88 49 82 72Q70 84 53 65" /></g>
-    <path d="M32 45Q20 4 51 9Q81 6 70 48L78 63H23Z" fill={p.hair} />
-    <path d="M40 56L29 85Q50 96 72 85L60 56" fill={p.dress} stroke={p.accent} strokeWidth="2" />
-    <ellipse cx="50" cy="38" rx="17" ry="20" fill={p.skin} />
-    <path d="M32 34Q29 11 53 14Q70 11 69 35L53 24Z" fill={p.hair} />
-    <path d="M40 40h3m14 0h3" stroke="#49383c" strokeWidth="2.5" strokeLinecap="round" /><path d="M47 48q4 4 8 0" fill="none" stroke="#a36965" />
-    <path d="m35 22 14-8 16 8" fill="none" stroke={p.accent} strokeWidth="3" /><path d="m40 62-13 10m34-10 13 10" stroke={p.skin} strokeWidth="5" strokeLinecap="round" />
-  </svg>;
+  return <ChibiFairy id={id} className={`lite-fairy ${active ? 'is-working' : ''}`} state={state} active={active} />;
 }
 
 // The stage is a fixed 1600 × 1000 canvas; rooms are laid out on a 5 × 2 grid of perches over the scenery.

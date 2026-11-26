@@ -1,6 +1,6 @@
 // Visual identity only. These profiles grant no capability or runtime state.
 export const fairyProfiles = {
-  coordinator: { dress: '#fffdf5', accent: '#f4e4bf', hair: '#3e281f', skin: '#eac09c', wing: '#f6d69a', aura: '#ffe0a0', style: 0, hairStyle: 'waves', crown: 'sun' },
+  coordinator: { dress: '#8fc77a', accent: '#f1ecb8', hair: '#4a2f22', skin: '#f1c9a8', wing: '#d9ec9c', aura: '#ffe6a8', style: 0, hairStyle: 'waves', crown: 'sun' },
   library: { dress: '#b29cd6', accent: '#e6e0f6', hair: '#b5a9bd', skin: '#f0ccba', wing: '#c6bdf4', aura: '#ddd1ff', style: 1, hairStyle: 'braid', crown: 'flowers' },
   observatory: { dress: '#3f739b', accent: '#a7dce5', hair: '#253444', skin: '#bd8c6f', wing: '#95d3f0', aura: '#8ed9ff', style: 2, hairStyle: 'bob', crown: 'stars' },
   workshop: { dress: '#429d87', accent: '#b8dfbc', hair: '#803e32', skin: '#dfae8e', wing: '#88ddc3', aura: '#99ffe0', style: 3, hairStyle: 'ponytail', crown: 'leaves' },

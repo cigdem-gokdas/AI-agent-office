@@ -15,6 +15,7 @@ export function RenderCadence({ active }: { active: boolean }) {
   useEffect(() => { if (!active) return; const timer = setInterval(invalidate, 1000 / qualityProfiles[quality].fps); return () => clearInterval(timer); }, [active, invalidate, quality]); return null;
 }
 let bark: CanvasTexture | undefined;
+export function releaseBarkTexture() { bark?.dispose(); bark = undefined; }
 function barkTexture() {
   if (bark) return bark;
   const canvas = document.createElement('canvas'); canvas.width = 128; canvas.height = 512;
@@ -49,7 +50,7 @@ export function Fireflies({ animate }: { animate: boolean }) {
 }
 export const Woodland = memo(function Woodland({ animate }: { animate: boolean }) {
   return <>
-    <Environment files="/assets/vendor/sunrise-1k.hdr" environmentIntensity={.45} />
+    <Environment files="/assets/vendor/sunrise-1k.hdr" environmentIntensity={.3} />
     {/* Architecture grows from structural roots; illustrated layers provide the canopy and horizon. */}
     <Branch radius={.85} color="#6d6650" points={[[0, -12, -9], [-1, -2, -9], [0, 5, -10], [1, 10, -13]]} />
     {Object.entries(roomDesigns).map(([id, design]) => <Branch key={`root-${id}`} radius={.3} color="#71624c" points={[[0, -5, -9], [design.position[0] * .55, design.position[1] - 1.5, design.position[2] * .5 - 3], [design.position[0], design.position[1] - .4, design.position[2]]]} />)}

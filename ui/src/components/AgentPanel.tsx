@@ -4,7 +4,7 @@ import { useChat } from '../state/chat';
 import { profileFor } from '../data/agentProfiles';
 import { canShowWorking, type AgentSnapshot, type HeadquartersSnapshot } from '../data/types';
 import { roomDesign } from '../scene/layout';
-import { FairyPortrait } from './FairyPortrait';
+import { ChibiFairy } from './ChibiFairy';
 import { Icon } from './Icon';
 
 export const UNKNOWN = 'bilinmiyor';
@@ -64,7 +64,7 @@ export function AgentCard({ now, snapshot, agentId, onClose, onQuickTask, onChat
   };
   return <aside className="agent-panel" ref={sheet} role="dialog" aria-modal="false" aria-label={`${agent.name} kartı`} style={accent} onKeyDown={trap} data-agent={agent.id}>
     <header className="ap-head">
-      <div className="ap-portrait"><FairyPortrait color={roomDesign(agent.id).color} /></div>
+      <div className="ap-portrait"><ChibiFairy id={agent.id} crop /></div>
       <div className="ap-title"><h2>{agent.name}</h2><p>{roomDesign(agent.id).title}</p></div>
       <button className="ap-close" aria-label="Paneli kapat" title="Kapat (Esc)" onClick={onClose}><Icon name="close" size={17} /></button>
     </header>

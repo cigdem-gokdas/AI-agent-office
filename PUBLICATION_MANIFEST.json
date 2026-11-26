@@ -1,6 +1,6 @@
 {
   "scope": "Reviewed public components plus sanitized fairy UI and pinned CC0/project-generated assets; no private runtime or history",
-  "base_commit": "036b954",
+  "base_commit": "2c649f2",
   "manifest_self_excluded": true,
   "files": [
     {
@@ -10,13 +10,13 @@
     },
     {
       "path": "DEPENDENCY_LICENSES.json",
-      "bytes": 53986,
-      "sha256": "19b27742fb9c9b71a3c78f2a586cba983631f74ffae7d7cad4aa241b5c575c95"
+      "bytes": 54626,
+      "sha256": "f48aca899a9b740f40a0a6abae27a06e519a5dee7f9723be094079ed9a366497"
     },
     {
       "path": "EXCLUSIONS.md",
-      "bytes": 2916,
-      "sha256": "a7c30b8c9a4412d5c1dba80338fcbecab9ccb15c0a4acee20f6a5bf18d7d8cf1"
+      "bytes": 4076,
+      "sha256": "c85a9577458b4ad9271cf894ec836b2e43def9dcbe5c51841a0b0f66e653ff32"
     },
     {
       "path": "PUBLIC_REVIEW.md",
@@ -25,8 +25,38 @@
     },
     {
       "path": "README.md",
-      "bytes": 6063,
-      "sha256": "319790827f69f9a1934b59f9fbdfc8a37c7d86566189e9f886fd11dedfb0c5fe"
+      "bytes": 8411,
+      "sha256": "d1284724a47144dfd2849a409da8fa4a425265c504c54baa70fefb536ef2e97e"
+    },
+    {
+      "path": "docs/images/2d-agent-card.webp",
+      "bytes": 270612,
+      "sha256": "0baa8cb50d7c727b850aa00ab61267c71e976c4a0fe2428c215f85c48096a8df"
+    },
+    {
+      "path": "docs/images/2d-world.webp",
+      "bytes": 307644,
+      "sha256": "80baea0adee22e473a422c51cdd1c15fe4171bd152ff585aa4f99b572193ca85"
+    },
+    {
+      "path": "docs/images/3d-overview.webp",
+      "bytes": 437396,
+      "sha256": "0f691cbcd41ef432c3115c733cbcfafb1d120c41ebbea6df7644d09ba81feba3"
+    },
+    {
+      "path": "docs/images/3d-room-gallery.webp",
+      "bytes": 278650,
+      "sha256": "f581a71d3b739cfb6c66141ac0d7bf3bb2ce687150e1b21424de2fdd7169989e"
+    },
+    {
+      "path": "docs/images/3d-room-library.webp",
+      "bytes": 261796,
+      "sha256": "b539da110f72721b2f4347e7bb178c71832b426f7ec24a0671fb596855be617c"
+    },
+    {
+      "path": "docs/images/3d-room-studio.webp",
+      "bytes": 240410,
+      "sha256": "2ea2c5cbad95bc0a4f7f3c338966e6ddf2b1aeae21eccc349d8edabff8e5a990"
     },
     {
       "path": "frontend/components/OwnerControls.tsx",
@@ -75,18 +105,18 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 125944,
-      "sha256": "ce96965c88ddae075f35e22d21109976a7af8052afed922d79420d3043471609"
+      "bytes": 127784,
+      "sha256": "c87ca0accf94955345e8358e733265ace069edf679953bec1eceb31e325b6590"
     },
     {
       "path": "package.json",
-      "bytes": 1062,
-      "sha256": "08985431673511e63e92ce6d7d197a789b434fbc0aaf77f78add76851e685582"
+      "bytes": 1138,
+      "sha256": "fdd7d4ff200db093251a052675fc2e02ba8e80ec697eedddf29a31f71a4d1150"
     },
     {
       "path": "scripts/check-release.py",
-      "bytes": 3916,
-      "sha256": "d95f6d42c0bac636e0c9d9464236144782fe1ba39beba709b2bf5b4f39627f1d"
+      "bytes": 3924,
+      "sha256": "5d2b3c76342b8b739b54ef91f36915797ca3566070bbad72d32ee1b7e8ca9c9d"
     },
     {
       "path": "transport/transport.go",
@@ -110,8 +140,8 @@
     },
     {
       "path": "ui/ASSETS.json",
-      "bytes": 8195,
-      "sha256": "e6b6d43fe03a1f2d436b606bf26bf90b485f8cd3498768b10b03c5170986e89f"
+      "bytes": 15863,
+      "sha256": "a9c9f915fcab415d02da2abb4f2dbcd76e80e248cfa160993cbbe112068e265e"
     },
     {
       "path": "ui/README.md",
@@ -172,6 +202,11 @@
       "path": "ui/public/assets/licenses/Poly-Haven-CC0.txt",
       "bytes": 503,
       "sha256": "d038bf374c298ebb7e9773d12af645fe3d3c3a09501e29dc6aa6c69600fd88e4"
+    },
+    {
+      "path": "ui/public/assets/licenses/Quaternius-CC0.txt",
+      "bytes": 852,
+      "sha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58"
     },
     {
       "path": "ui/public/assets/vendor/kenney/bookcaseclosedwide.glb",
@@ -269,6 +304,101 @@
       "sha256": "2dc979485f164d7dce34329096271f44e0c9ea329c104251d94bcfbc8f8fe05e"
     },
     {
+      "path": "ui/public/assets/vendor/quaternius/Bush_Common_Flowers.glb",
+      "bytes": 131828,
+      "sha256": "0641876cdb5dcaa04ca45f804fcaf177f3273b585d2e29f50fdd45767193af7b"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/CommonTree_1.glb",
+      "bytes": 494660,
+      "sha256": "d63e9cf52f1942abf25ac0795680768d6b778bb7cc73c768cda90591964caa45"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/CommonTree_3.glb",
+      "bytes": 300064,
+      "sha256": "401e1bce94a00269252917cac2898dce47e8ac5acc3d11be547f3cf4eff94811"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Fern_1.glb",
+      "bytes": 13160,
+      "sha256": "f99c105654ad4548bf264e4ddcf8f8fa24fa869537245977406d0a14bc9327db"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Flower_3_Group.glb",
+      "bytes": 30644,
+      "sha256": "ea883e9ffa4f8ee025d0d3a11f445543c97f83b9e17e457278c2154aa2406034"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Mushroom_Common.glb",
+      "bytes": 24572,
+      "sha256": "2d551a22a5368c34f1f55780859b83a468c43ecc98491d1e86aed0d6b07ff708"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Rock_Medium_1.glb",
+      "bytes": 14828,
+      "sha256": "99aff5c31a66243a0d9a16ef324621d2b1d70127915f1b4e58370504cfa0a285"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/TwistedTree_1.glb",
+      "bytes": 735496,
+      "sha256": "f4d2b88051a65c276cccffd865efe49ab59ab2734b5a71bcfcc64372b5717758"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/TwistedTree_3.glb",
+      "bytes": 774216,
+      "sha256": "f8f02e32907cef465a1db2b4fb99aed10f3e38971a12946b16c4cc8b62aadc82"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Bark_NormalTree.png",
+      "bytes": 306172,
+      "sha256": "665d9ba65279d3c81d09dcd081e757058503a6817fec78d1c08bbf339c3484b7"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Bark_NormalTree_Normal.png",
+      "bytes": 352550,
+      "sha256": "a7e27e63340fdf493e682644f08030ab3745a701f4357b874a5bdff50975218b"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Bark_TwistedTree.png",
+      "bytes": 336298,
+      "sha256": "1b187b432e560d8d512692a4164efed283eb53f6b7a48c6b2214b433a6171098"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Bark_TwistedTree_Normal.png",
+      "bytes": 437476,
+      "sha256": "e51b1f492d90249dcf3f5edd97ce91c21beffe392aee0e0571199515d75b25d7"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Flowers.png",
+      "bytes": 213034,
+      "sha256": "dcd8ee85f0f91eb934addfb549aeca85997c1c0e0e18c75b7dc96680afe32ccf"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Leaves.png",
+      "bytes": 238761,
+      "sha256": "9aaf4b5d36bd0c47fd1f0ae704c58a32c925ff89b6fe34ef2c648bfba6c6ff2f"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Leaves_NormalTree_C.png",
+      "bytes": 83970,
+      "sha256": "6a1d3cc76116d6109536c5db16c2d41217ccc6aac76d55e966bae467348433fe"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Leaves_TwistedTree_C.png",
+      "bytes": 57139,
+      "sha256": "939d192d968e2d818fcc43ca52fe3a70cf3b7bd10ec117f019e981f337efc35b"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Mushrooms.png",
+      "bytes": 362979,
+      "sha256": "5f6f308548055fe9dead589cd9dcd4f42a96cc742fa3c178e4bd02a5885fdb4b"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Rocks_Diffuse.png",
+      "bytes": 367654,
+      "sha256": "7618f1ce85eff64cb55eb81bb960671f51245edc6f2b6d7f740c769626fdea60"
+    },
+    {
       "path": "ui/public/assets/vendor/sunrise-1k.hdr",
       "bytes": 1466897,
       "sha256": "835e88eb25464f4b164ff04e21f76a7f00474381cef787a86cc512687bc10059"
@@ -280,13 +410,18 @@
     },
     {
       "path": "ui/src/components/AgentPanel.tsx",
-      "bytes": 7236,
-      "sha256": "2b2cef2ed144ecd7ce15e32065484094936fba9f3c277f9ea9f57d768ff8c564"
+      "bytes": 7211,
+      "sha256": "fac0f3d93c2449ea04e1947d615e299740c0697494acd7f6677e03e55adc580c"
     },
     {
       "path": "ui/src/components/ChatDrawer.tsx",
       "bytes": 4004,
       "sha256": "ff0e0af457d9a8bf1bae6cdc4e45695fe5233a0d5da8c7f0b8e8375ccd4f0bc5"
+    },
+    {
+      "path": "ui/src/components/ChibiFairy.tsx",
+      "bytes": 8892,
+      "sha256": "064ee481886e624a3acd54da7b9f63f6e511c59c6dc565b738c6bc6de9ab1b97"
     },
     {
       "path": "ui/src/components/CinematicBackdrop.tsx",
@@ -355,8 +490,8 @@
     },
     {
       "path": "ui/src/lite/LiteWorld.tsx",
-      "bytes": 7522,
-      "sha256": "28890dd3612fbb63c85463e69007ca1ff0c09cfa9b8d00989f941e46ed2a4f46"
+      "bytes": 6672,
+      "sha256": "b89b664833c540cd25876ff63a46390deda932f62b1b4043b31978b875d61356"
     },
     {
       "path": "ui/src/lite/lite.css",
@@ -370,18 +505,28 @@
     },
     {
       "path": "ui/src/scene/Assets.tsx",
-      "bytes": 2001,
-      "sha256": "0af40a5837ce95bba1bd902d2b62fe36d1488e64c27792bcf41d44f09cfe1d6d"
+      "bytes": 8585,
+      "sha256": "c7cfe09555585d86451255bf00c2c54356fe2f28ac90f52cbb771953e15c7c1c"
     },
     {
       "path": "ui/src/scene/Companions.tsx",
-      "bytes": 2210,
-      "sha256": "c3614b243599a332888eb210c6a5ac7879183c3de6d02a38f6ee375c96adcd9a"
+      "bytes": 4974,
+      "sha256": "c64ca25fac2cb1c8d0a83a33a2145eb5ca8296a4c2cf3b2062fcf5b9364dedaa"
+    },
+    {
+      "path": "ui/src/scene/CozyNook.tsx",
+      "bytes": 7179,
+      "sha256": "0e57dad1b8a1377d6376837bc693cd77c248a60e3ab067f2105734aea1fdccfd"
+    },
+    {
+      "path": "ui/src/scene/Effects.tsx",
+      "bytes": 1187,
+      "sha256": "c9eb8333038552c340d4acc88fda2d6d8fb05dc108706f007d6e29af1d549471"
     },
     {
       "path": "ui/src/scene/FairyResident.tsx",
-      "bytes": 14944,
-      "sha256": "727bbddff4b0a3c5f6ca7231ea9c0705d7ac5062f57391ff0a47e7c2ae59ea8b"
+      "bytes": 30900,
+      "sha256": "ce0ce99c9727698c9e7f5b8464644ab56176154c3cdbbe7547709ef00cf907f7"
     },
     {
       "path": "ui/src/scene/FloralTerraces.tsx",
@@ -395,8 +540,8 @@
     },
     {
       "path": "ui/src/scene/HeadquartersScene.tsx",
-      "bytes": 14976,
-      "sha256": "792a7d09f5c746115e000f65ba0a7bab79acfcd6fb9873f657957689967343a9"
+      "bytes": 18371,
+      "sha256": "a8235bb407b558847e07d26fb7b06f076d0ad7bb0c2c04db9e88dfe06318c5b5"
     },
     {
       "path": "ui/src/scene/Helpers.tsx",
@@ -410,8 +555,8 @@
     },
     {
       "path": "ui/src/scene/Primitives.tsx",
-      "bytes": 7703,
-      "sha256": "8c14cd0a91e0319d8ddf1bae18f39be2a6d11e3d0f53785267cbbf03e7bb42e7"
+      "bytes": 12707,
+      "sha256": "3cb2f89301b34b291b58c0c9206e346b10d50fc1370896e78e229fae5c2986f3"
     },
     {
       "path": "ui/src/scene/RoomAccents.tsx",
@@ -420,8 +565,8 @@
     },
     {
       "path": "ui/src/scene/RoomArchitecture.tsx",
-      "bytes": 6136,
-      "sha256": "d51b6805880d5dbc769e802225e4191dac54cb85cf4c3b9638042fc34773653e"
+      "bytes": 6620,
+      "sha256": "2f766ee4415b12b11fbc96a26a03aa558ad9bb48e01b4bb5392f7666002152b3"
     },
     {
       "path": "ui/src/scene/RoomMap.tsx",
@@ -435,8 +580,8 @@
     },
     {
       "path": "ui/src/scene/Woodland.tsx",
-      "bytes": 6414,
-      "sha256": "19e9e13f8636c194fa6f99f169063b3756ade8d76894269aa9b90f478a7c859d"
+      "bytes": 6489,
+      "sha256": "b648e31eb6e4a63ee66ca512cd567658486516ba353c23a5739065106be63420"
     },
     {
       "path": "ui/src/scene/deskStaging.ts",
@@ -446,7 +591,12 @@
     {
       "path": "ui/src/scene/fairyProfiles.ts",
       "bytes": 2025,
-      "sha256": "f947c2ef3cebb970efc4f7dc3d0113e8d92db81d7862140dbe38c2f766d1d0eb"
+      "sha256": "49ee2ea0ffa0b99b2b60334067800ff0510d6164edf7cd3772672efb9cb1624b"
+    },
+    {
+      "path": "ui/src/scene/flora.ts",
+      "bytes": 3180,
+      "sha256": "6c6d620a9eb71d2d4a07b196dfca65bd4256983c0e629fd03d8658b9d53af567"
     },
     {
       "path": "ui/src/scene/layout.ts",
@@ -514,6 +664,11 @@
       "sha256": "7a71d27654e12fea5a9ddf0dbc7fd26e8570ead955c496535940587ae6e11f44"
     },
     {
+      "path": "ui/tests/fairy-cast.test.tsx",
+      "bytes": 1842,
+      "sha256": "5ee5cdad62669896ab2249c732327b3db58f46f1017c1ccd1e148579eeb82d85"
+    },
+    {
       "path": "ui/tests/lite-world.test.tsx",
       "bytes": 3403,
       "sha256": "6549c3ffa32888aeda38bde33c035ce0b4ee8625074dbae8770260102e698e38"
@@ -525,8 +680,8 @@
     },
     {
       "path": "ui/tests/public-ui.test.ts",
-      "bytes": 1751,
-      "sha256": "25737d533ee7172821c1e08e1e9b12bc332691d95f118c351b267ed0964e0e03"
+      "bytes": 1946,
+      "sha256": "e344d7cb8a3ce1fdeedb0a7631feac1df147ee4ea7634c3feb7f3f191f89cd6f"
     },
     {
       "path": "ui/tsconfig.json",

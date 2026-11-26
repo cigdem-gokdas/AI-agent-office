@@ -9,18 +9,19 @@ import { useHeadquarters } from '../state/store';
 import { canShowWorking } from '../data/types';
 import type { AgentSnapshot } from '../data/types';
 import { roomDesign } from './layout';
-
 import { DESK_RESIDENT_POSITION, backgroundResetsOverview, overviewNudge } from './deskStaging';
 import { RoomAccents } from './RoomAccents';
+import { CozyNook } from './CozyNook';
 import { FloralTerraces } from './FloralTerraces';
 import { FairyResident } from './FairyResident';
 import { PerformanceSampler } from './Performance';
 import { qualityProfiles, scenicAngles, cameraDistanceLimit } from './quality';
-import { Block, Glow, Lantern, Orb, Ring } from './Primitives';
+import { Block, Glow, Lantern, Orb, Ring, releaseGlowTexture, releaseLightMaterials } from './Primitives';
+import { Effects } from './Effects';
 import { RoomProps } from './RoomProps';
 import { RoomArchitecture } from './RoomArchitecture';
-import { Branch, RenderCadence, Woodland } from './Woodland';
-import { Model } from './Assets';
+import { Branch, RenderCadence, Woodland, releaseBarkTexture } from './Woodland';
+import { Model, releaseModelAssets } from './Assets';
 import { HelperStations, helperPosition } from './Helpers';
 
 const Atelier = memo(function Atelier({ agent, index, working, animate, now }: { agent: AgentSnapshot; index: number; working: boolean; animate: boolean; now: number }) {
@@ -42,7 +43,7 @@ const Atelier = memo(function Atelier({ agent, index, working, animate, now }: {
       <RoomArchitecture id={agent.id} color={design.color} selected={selected === agent.id} hover={hover} />
       <Suspense fallback={null}><group position={[0, 0, 0]}><RoomProps id={agent.id} color={design.color} detailed={true} /></group></Suspense>
       <RoomAccents id={agent.id} color={design.color} />
-      <Suspense fallback={null}></Suspense>
+      <CozyNook id={agent.id} color={design.color} />
       <Model name={agent.id === 'workshop' || agent.id === 'studio' ? 'deskcorner' : 'desk'} height={.78} position={[.1, .1, .16]} />
       <Model name={agent.id === 'workshop' ? 'chairdesk' : 'chaircushion'} height={.85} position={[.1, .1, -.8]} rotation={Math.PI} />
       <Model name="lamproundtable" height={.42} position={[-.6, .89, .4]} />
@@ -55,7 +56,7 @@ const Atelier = memo(function Atelier({ agent, index, working, animate, now }: {
       <HelperStations agent={agent} now={now} animate={animate} color={design.color} />
       <Model name={agent.id === 'studio' ? 'flower-redc' : 'flower-purpleb'} height={.6} position={[-1.85, .1, 1.5]} />
       <Model name={index % 2 ? 'mushroom-tangroup' : 'mushroom-redgroup'} height={.48} position={[1.85, .1, 1.4]} />
-      {(central || focused === agent.id) && <group><pointLight position={[-1.4, 2.15, 1]} color="#ffe0b2" intensity={2.2} distance={6.5} decay={2} /><pointLight position={[1.6, 2.7, -1.2]} color={design.color} intensity={1.2} distance={6} decay={2} /></group>}
+      {(focused ? focused === agent.id : central) && <group><pointLight position={[-1.4, 2.15, 1]} color="#ffd9a0" intensity={2.4} distance={6.5} decay={2} /><pointLight position={[1.6, 2.7, -1.2]} color={design.color} intensity={1.2} distance={6} decay={2} /></group>}
       {agent.status === 'blocked' && <Orb position={[0, 2.9, .2]} scale={[.06, .06, .06]} color="#e4aa85" glow={.5} />}
       {approvals && <group position={[0, 3.2, .1]}><Ring radius={.15} vertical color="#ffd39b" glow={.6} /><Glow color="#ffd39b" size={.65} /></group>}
     </group>
@@ -85,10 +86,11 @@ function BackgroundReset() {
 }
 function ViewControls() {
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const { focused, resetCamera, reducedMotion, panelOpen, snapshot } = useHeadquarters();
+  const { focused, resetCamera, reducedMotion, panelOpen, snapshot, page, selectedHelper } = useHeadquarters();
   const { camera, size, invalidate } = useThree();
   const destination = useRef({ position: new Vector3(), target: new Vector3(), moving: true });
   const pivot = useRef(new Vector3(0, 4, 0));
+  const world = useRef<HTMLElement | null>(null), scenic = useRef({ x: NaN, y: NaN });
   const index = snapshot.agents.findIndex(agent => agent.id === focused);
   useEffect(() => {
     const target = focused ? new Vector3(...roomDesign(focused, index).position).add(new Vector3(0, 1.1, 0)) : new Vector3(0, 4, 1);
@@ -98,18 +100,25 @@ function ViewControls() {
     useHeadquarters.getState().setCameraMoving(true);
     pivot.current.copy(target); destination.current = { target, position: target.clone().add(offset), moving: true };
     if (camera instanceof PerspectiveCamera) {
-      const panel = panelOpen ? size.width >= 1800 ? 380 : size.width > 1100 ? 350 : 320 : 0;
+      // Both the agent card and the inspector open on the right; shift the view left of whichever is open.
+      const agentCard = panelOpen && page === 'headquarters' && !!focused && !selectedHelper;
+      const panel = panelOpen ? agentCard ? 380 * 1.1 : size.width >= 1800 ? 380 : size.width > 1100 ? 350 : 320 : 0;
       camera.setViewOffset(size.width, size.height, mobile ? 0 : panel * .42 - overviewNudge(size.width, !!focused), mobile && panelOpen ? size.height * .15 : 0, size.width, size.height);
       camera.updateProjectionMatrix();
     }
     if (reducedMotion) { camera.position.copy(destination.current.position); controls.current?.target.copy(target); controls.current?.update(); destination.current.moving = false; useHeadquarters.getState().setCameraMoving(false); }
     invalidate();
-  }, [focused, resetCamera, reducedMotion, panelOpen, camera, size.width, size.height, invalidate, index, snapshot.agents]);
+  }, [focused, resetCamera, reducedMotion, panelOpen, page, selectedHelper, camera, size.width, size.height, invalidate, index, snapshot.agents]);
   useFrame((_, delta) => {
     const control = controls.current, goal = destination.current; if (!control) return;
     const angle = control.getAzimuthalAngle();
-    const world = document.querySelector<HTMLElement>('.cinematic-world');
-    if (world) { world.style.setProperty('--scenic-x', `${Math.max(-22, Math.min(22, angle * 27))}px`); world.style.setProperty('--scenic-y', `${(control.getPolarAngle() - .85) * 14}px`); }
+    // The 2D parallax host is looked up once and re-resolved only if React replaced the element.
+    if (!world.current?.isConnected) world.current = document.querySelector<HTMLElement>('.cinematic-world');
+    if (world.current) {
+      const x = Math.round(Math.max(-22, Math.min(22, angle * 27)) * 10) / 10, y = Math.round((control.getPolarAngle() - .85) * 140) / 10;
+      if (x !== scenic.current.x) { scenic.current.x = x; world.current.style.setProperty('--scenic-x', `${x}px`); }
+      if (y !== scenic.current.y) { scenic.current.y = y; world.current.style.setProperty('--scenic-y', `${y}px`); }
+    }
     if (goal.moving) {
       const t = 1 - Math.exp(-Math.min(delta, .05) * 5); camera.position.lerp(goal.position, t); control.target.lerp(goal.target, t); control.update();
       if (camera.position.distanceTo(goal.position) < .02 && control.target.distanceTo(goal.target) < .02) { camera.position.copy(goal.position); control.target.copy(goal.target); goal.moving = false; useHeadquarters.getState().setCameraMoving(false); }
@@ -129,9 +138,14 @@ class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode
 }
 interface LabelPosition { id: string; parent?: string; name: string; x: number; y: number; visible: boolean; }
 function LabelProjection({ agents, onProject }: { agents: AgentSnapshot[]; onProject(labels: LabelPosition[]): void }) {
-  const previous = useRef(''), point = useMemo(() => new Vector3(), []), focused = useHeadquarters(state => state.focused);
+  const previous = useRef<LabelPosition[]>([]), lastRun = useRef(0), point = useMemo(() => new Vector3(), []), focused = useHeadquarters(state => state.focused);
   const showHelpers = useHeadquarters(state => state.detailLevel === 'helper');
+  // Force a fresh projection whenever the inputs that change label membership change.
+  useEffect(() => { lastRun.current = 0; previous.current = []; }, [agents, focused, showHelpers]);
   useFrame(({ camera, size }) => {
+    const nowMs = performance.now();
+    if (nowMs - lastRun.current < 100) return; // ~10 Hz is plenty for DOM labels
+    lastRun.current = nowMs;
     const labels: LabelPosition[] = [];
     agents.forEach((agent, index) => {
       const [x, y, z] = roomDesign(agent.id, index).position;
@@ -142,26 +156,54 @@ function LabelProjection({ agents, onProject }: { agents: AgentSnapshot[]; onPro
         labels.push({ id: helper.id, parent: agent.id, name: helper.id.replaceAll('-', ' '), x: (point.x + 1) * size.width / 2, y: (1 - point.y) * size.height / 2, visible: showHelpers && point.z > -1 && point.z < 1 && Math.abs(point.x) < .98 && Math.abs(point.y) < .97 });
       });
     });
-    const key = labels.map(label => `${label.id},${Math.round(label.x)},${Math.round(label.y)},${label.visible}`).join(';');
-    if (key !== previous.current) { previous.current = key; onProject(labels); }
+    const before = previous.current;
+    const changed = labels.length !== before.length || labels.some((label, i) => { const old = before[i]; return !old || old.id !== label.id || old.visible !== label.visible || old.name !== label.name || Math.abs(old.x - label.x) > .5 || Math.abs(old.y - label.y) > .5; });
+    if (changed) { previous.current = labels; onProject(labels); }
   }); return null;
+}
+function ResourceLifetime({ onLost, onRestored }: { onLost(): void; onRestored(): void }) {
+  const gl = useThree(state => state.gl);
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const lost = (event: Event) => { event.preventDefault(); onLost(); }; // preventDefault lets the browser restore the context
+    const restored = () => onRestored();
+    canvas.addEventListener('webglcontextlost', lost); canvas.addEventListener('webglcontextrestored', restored);
+    return () => {
+      // Listeners go first so our own forceContextLoss below cannot trigger a remount loop.
+      canvas.removeEventListener('webglcontextlost', lost); canvas.removeEventListener('webglcontextrestored', restored);
+      // The Canvas is leaving the tree. Explicitly release shared loader caches too.
+      releaseModelAssets(); releaseBarkTexture(); releaseGlowTexture(); releaseLightMaterials();
+      gl.renderLists.dispose(); gl.dispose(); gl.forceContextLoss();
+    };
+  }, [gl, onLost, onRestored]);
+  return null;
 }
 export default function HeadquartersScene({ now }: { now: number }) {
   const { snapshot, selected, focused, inspect, inspectHelper, reducedMotion, cameraMoving, quality } = useHeadquarters();
   const [labels, setLabels] = useState<LabelPosition[]>([]), [visible, setVisible] = useState(!document.hidden);
   const onProject = useCallback((next: LabelPosition[]) => setLabels(next), []);
+  // WebGL context recovery: remount the Canvas (new renderer + resources) when a lost context is restored or not restored in time.
+  const [canvasKey, setCanvasKey] = useState(0), [gaveUp, setGaveUp] = useState(false), failures = useRef<number[]>([]), recovery = useRef<number>(0);
+  const remount = useCallback(() => {
+    window.clearTimeout(recovery.current);
+    const nowMs = Date.now(); failures.current = [...failures.current.filter(time => nowMs - time < 30000), nowMs];
+    if (failures.current.length > 3) setGaveUp(true); else { setLabels([]); setCanvasKey(key => key + 1); }
+  }, []);
+  const onLost = useCallback(() => { window.clearTimeout(recovery.current); recovery.current = window.setTimeout(remount, 2500); }, [remount]);
+  useEffect(() => () => window.clearTimeout(recovery.current), []);
   useEffect(() => { const listener = () => setVisible(!document.hidden); document.addEventListener('visibilitychange', listener); return () => document.removeEventListener('visibilitychange', listener); }, []);
   const animate = !reducedMotion && visible;
   const profile = qualityProfiles[quality];
   const { active: assetsLoading } = useProgress();
+  if (gaveUp) return <RoomMap fallback />;
   return <SceneBoundary fallback={<RoomMap fallback />}>
-    <Canvas shadows={profile.shadows} dpr={[.8, profile.dpr]} frameloop={visible ? 'demand' : 'never'} camera={{ position: [2, 16, 34], fov: 40, near: .2, far: 450 }} gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }} onCreated={({ gl }) => { gl.toneMappingExposure = .95; gl.setClearColor('#789b91', 0); }} fallback={<p>Use the Room map control for a text alternative.</p>}>
-      <fog attach="fog" args={['#a8c6b4', 40, 115]} />
-      <ambientLight intensity={.5} color="#c7dfce" /><hemisphereLight args={['#e3eee0', '#51695b', .8]} />
-      <directionalLight position={[-12, 25, 14]} intensity={1.4} color="#ffe7ba" castShadow={profile.shadows} shadow-mapSize={[profile.shadowSize, profile.shadowSize]} shadow-camera-left={-18} shadow-camera-right={18} shadow-camera-top={20} shadow-camera-bottom={-15} shadow-normalBias={.06} />
-      <directionalLight position={[8, 15, -10]} intensity={.45} color="#b9dfe0" />
+    <Canvas key={canvasKey} shadows={profile.shadows} dpr={[.8, profile.dpr]} frameloop={visible ? 'demand' : 'never'} camera={{ position: [2, 16, 34], fov: 40, near: .2, far: 450 }} gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }} onCreated={({ gl }) => { gl.toneMappingExposure = .95; gl.setClearColor('#789b91', 0); }} fallback={<p>Use the Room map control for a text alternative.</p>}>
+      <fog attach="fog" args={['#2d2347', 42, 118]} />
+      <ambientLight intensity={.32} color="#9a86c8" /><hemisphereLight args={['#a99bd8', '#3b2a45', .6]} />
+      <directionalLight position={[-12, 25, 14]} intensity={1.7} color="#ffbf70" castShadow={profile.shadows} shadow-mapSize={[profile.shadowSize, profile.shadowSize]} shadow-camera-left={-18} shadow-camera-right={18} shadow-camera-top={20} shadow-camera-bottom={-15} shadow-normalBias={.06} />
+      <directionalLight position={[8, 15, -10]} intensity={.8} color="#7fa6ff" />
       <Suspense fallback={null}><Village now={now} animate={animate} /><BakeShadows /></Suspense>
-      <BackgroundReset /><ViewControls /><PerformanceSampler active={animate} /><RenderCadence active={animate} /><LabelProjection agents={snapshot.agents} onProject={onProject} />
+      <ResourceLifetime onLost={onLost} onRestored={remount} /><Effects quality={quality} /><BackgroundReset /><ViewControls /><PerformanceSampler active={animate} /><RenderCadence active={animate} /><LabelProjection agents={snapshot.agents} onProject={onProject} />
     </Canvas>
     <div className="projected-room-labels" data-assets-ready={!assetsLoading} data-camera-moving={cameraMoving} data-view={focused ? 'focused' : 'overview'}>{labels.filter(label => label.visible).map(label => <button key={`${label.parent || ''}:${label.id}`} className={`room-label ${label.parent ? 'helper-label' : selected === label.id ? 'is-selected' : ''}`} style={{ left: label.x, top: label.y }} onClick={() => label.parent ? inspectHelper(label.parent, label.id) : inspect(label.id)} aria-label={label.parent ? `Inspect companion ${label.id}` : `Inspect ${label.name}'s room`} aria-pressed={!label.parent && focused === label.id}><span className="status-dot" /><span>{label.name}</span><span className="tiny-star">{label.parent ? '☾' : '✧'}</span></button>)}</div>
     {assetsLoading && <div className="asset-loading" role="status">Opening local scenery…</div>}

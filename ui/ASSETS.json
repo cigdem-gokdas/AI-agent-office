@@ -187,6 +187,175 @@
       "sha256": "4c5af0abf831ba07437742875678afd473c710beec5ec755bacb0f2c585d1a6d",
       "origin": "Project-generated AI-assisted scenery or face decal; no reference pixels",
       "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Bush_Common_Flowers.glb",
+      "sha256": "0641876cdb5dcaa04ca45f804fcaf177f3273b585d2e29f50fdd45767193af7b",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/CommonTree_1.glb",
+      "sha256": "d63e9cf52f1942abf25ac0795680768d6b778bb7cc73c768cda90591964caa45",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/CommonTree_3.glb",
+      "sha256": "401e1bce94a00269252917cac2898dce47e8ac5acc3d11be547f3cf4eff94811",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Fern_1.glb",
+      "sha256": "f99c105654ad4548bf264e4ddcf8f8fa24fa869537245977406d0a14bc9327db",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Flower_3_Group.glb",
+      "sha256": "ea883e9ffa4f8ee025d0d3a11f445543c97f83b9e17e457278c2154aa2406034",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Mushroom_Common.glb",
+      "sha256": "2d551a22a5368c34f1f55780859b83a468c43ecc98491d1e86aed0d6b07ff708",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/Rock_Medium_1.glb",
+      "sha256": "99aff5c31a66243a0d9a16ef324621d2b1d70127915f1b4e58370504cfa0a285",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/TwistedTree_1.glb",
+      "sha256": "f4d2b88051a65c276cccffd865efe49ab59ab2734b5a71bcfcc64372b5717758",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/TwistedTree_3.glb",
+      "sha256": "f8f02e32907cef465a1db2b4fb99aed10f3e38971a12946b16c4cc8b62aadc82",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "docs/images/2d-agent-card.webp",
+      "sha256": "0baa8cb50d7c727b850aa00ab61267c71e976c4a0fe2428c215f85c48096a8df",
+      "origin": "Screenshot of this repository's public demo build (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "docs/images/2d-world.webp",
+      "sha256": "80baea0adee22e473a422c51cdd1c15fe4171bd152ff585aa4f99b572193ca85",
+      "origin": "Screenshot of this repository's public demo build (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "docs/images/3d-overview.webp",
+      "sha256": "0f691cbcd41ef432c3115c733cbcfafb1d120c41ebbea6df7644d09ba81feba3",
+      "origin": "Screenshot of this repository's public demo build (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "docs/images/3d-room-gallery.webp",
+      "sha256": "f581a71d3b739cfb6c66141ac0d7bf3bb2ce687150e1b21424de2fdd7169989e",
+      "origin": "Screenshot of this repository's public demo build (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "docs/images/3d-room-library.webp",
+      "sha256": "b539da110f72721b2f4347e7bb178c71832b426f7ec24a0671fb596855be617c",
+      "origin": "Screenshot of this repository's public demo build (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "docs/images/3d-room-studio.webp",
+      "sha256": "2ea2c5cbad95bc0a4f7f3c338966e6ddf2b1aeae21eccc349d8edabff8e5a990",
+      "origin": "Screenshot of this repository's public demo build (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Bark_NormalTree.png",
+      "sha256": "665d9ba65279d3c81d09dcd081e757058503a6817fec78d1c08bbf339c3484b7",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Bark_NormalTree_Normal.png",
+      "sha256": "a7e27e63340fdf493e682644f08030ab3745a701f4357b874a5bdff50975218b",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Bark_TwistedTree.png",
+      "sha256": "1b187b432e560d8d512692a4164efed283eb53f6b7a48c6b2214b433a6171098",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Bark_TwistedTree_Normal.png",
+      "sha256": "e51b1f492d90249dcf3f5edd97ce91c21beffe392aee0e0571199515d75b25d7",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Flowers.png",
+      "sha256": "dcd8ee85f0f91eb934addfb549aeca85997c1c0e0e18c75b7dc96680afe32ccf",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Leaves.png",
+      "sha256": "9aaf4b5d36bd0c47fd1f0ae704c58a32c925ff89b6fe34ef2c648bfba6c6ff2f",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Leaves_NormalTree_C.png",
+      "sha256": "6a1d3cc76116d6109536c5db16c2d41217ccc6aac76d55e966bae467348433fe",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Leaves_TwistedTree_C.png",
+      "sha256": "939d192d968e2d818fcc43ca52fe3a70cf3b7bd10ec117f019e981f337efc35b",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Mushrooms.png",
+      "sha256": "5f6f308548055fe9dead589cd9dcd4f42a96cc742fa3c178e4bd02a5885fdb4b",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "ui/public/assets/vendor/quaternius/textures/Rocks_Diffuse.png",
+      "sha256": "7618f1ce85eff64cb55eb81bb960671f51245edc6f2b6d7f740c769626fdea60",
+      "license": "CC0-1.0",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
     }
   ],
   "excluded": "Private photos, screenshots, source references, unused historical models, brand logos and uncertain rights omitted."

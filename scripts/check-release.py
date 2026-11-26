@@ -69,7 +69,7 @@ for key, value in lock["packages"].items():
     if key=="node_modules/webgl-constants" and not value.get("license"):
         if value.get("version")!="1.1.1":failures.append((key,"unreviewed missing-license version"))
         continue
-    if key and value.get("license") not in {"MIT", "ISC", "Apache-2.0", "BSD-3-Clause", "MPL-2.0", "0BSD", "CC-BY-4.0"}:
+    if key and value.get("license") not in {"MIT", "ISC", "Apache-2.0", "BSD-3-Clause", "MPL-2.0", "0BSD", "CC-BY-4.0", "Zlib"}:
         failures.append((key, "unreviewed license metadata"))
     if "resolved" in value and not value["resolved"].startswith("https://registry.npmjs.org/"):
         failures.append((key, "unreviewed dependency source"))
