@@ -25,13 +25,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 8411,
-      "sha256": "d1284724a47144dfd2849a409da8fa4a425265c504c54baa70fefb536ef2e97e"
+      "bytes": 8935,
+      "sha256": "9eeac787eaf70d18919b18808e9f21697e33f2f4195bdbc399a2d9e525a7870b"
     },
     {
       "path": "docs/images/2d-agent-card.webp",
       "bytes": 270612,
       "sha256": "0baa8cb50d7c727b850aa00ab61267c71e976c4a0fe2428c215f85c48096a8df"
+    },
+    {
+      "path": "docs/images/2d-working.webp",
+      "bytes": 311392,
+      "sha256": "a14a96339664affd935e54c8586ba89774e8896d79774bb975578dd2a00d8652"
     },
     {
       "path": "docs/images/2d-world.webp",
@@ -57,6 +62,16 @@
       "path": "docs/images/3d-room-studio.webp",
       "bytes": 240410,
       "sha256": "2ea2c5cbad95bc0a4f7f3c338966e6ddf2b1aeae21eccc349d8edabff8e5a990"
+    },
+    {
+      "path": "docs/images/3d-working-overview.webp",
+      "bytes": 437950,
+      "sha256": "142cf409f5ee052227cfbb07589d6eba1bfedb67cbbf3d674b7cdf653a9feb79"
+    },
+    {
+      "path": "docs/images/3d-working-workshop.webp",
+      "bytes": 265468,
+      "sha256": "b033d27522ff76840202fbe38a86ca89c96ed704ba5dbc3bb3a854c6682f56d0"
     },
     {
       "path": "frontend/components/OwnerControls.tsx",
@@ -140,8 +155,8 @@
     },
     {
       "path": "ui/ASSETS.json",
-      "bytes": 15863,
-      "sha256": "a9c9f915fcab415d02da2abb4f2dbcd76e80e248cfa160993cbbe112068e265e"
+      "bytes": 16907,
+      "sha256": "81a549e3733051219dc004f61ba60d2748afff6401c71e57841e96c53f105001"
     },
     {
       "path": "ui/README.md",
@@ -490,8 +505,8 @@
     },
     {
       "path": "ui/src/lite/LiteWorld.tsx",
-      "bytes": 6672,
-      "sha256": "b89b664833c540cd25876ff63a46390deda932f62b1b4043b31978b875d61356"
+      "bytes": 6893,
+      "sha256": "2e18f853e77967ef127bf8f2045dbc2d3c77caccb61d66dbbbb68a4e6a9a60a0"
     },
     {
       "path": "ui/src/lite/lite.css",
@@ -540,8 +555,8 @@
     },
     {
       "path": "ui/src/scene/HeadquartersScene.tsx",
-      "bytes": 18371,
-      "sha256": "a8235bb407b558847e07d26fb7b06f076d0ad7bb0c2c04db9e88dfe06318c5b5"
+      "bytes": 18724,
+      "sha256": "017d70663b7517f424fbf316f4998b46e478ac247bde8aa3cde87c27ed68d229"
     },
     {
       "path": "ui/src/scene/Helpers.tsx",
@@ -620,8 +635,8 @@
     },
     {
       "path": "ui/src/state/store.ts",
-      "bytes": 3909,
-      "sha256": "903655286e1446be01aac232095ba2d537cf496532dcb010826df20b63ae4f60"
+      "bytes": 4270,
+      "sha256": "f5fc0df227cbe409f2816506afb43ed664c3ad4359447e0b8891c945e1860c94"
     },
     {
       "path": "ui/src/state/worldMode.ts",
@@ -630,8 +645,8 @@
     },
     {
       "path": "ui/src/styles.css",
-      "bytes": 25241,
-      "sha256": "8106e88f11536dbe9d7c9b9a11411d8edee81d106e32481a9e89763214030f2a"
+      "bytes": 27150,
+      "sha256": "ff3b4a841ceae9b682dabf066d22a856407e3ab79a1d673fa516ac866e596c0a"
     },
     {
       "path": "ui/src/styles/agent-panel.css",

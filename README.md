@@ -33,6 +33,16 @@ Bunlar özel yerel sistemde tanımladığım roller; hepsi çalışan birer yapa
 | --- | --- | --- |
 | ![Library](docs/images/3d-room-library.webp) | ![Gallery](docs/images/3d-room-gallery.webp) | ![Studio](docs/images/3d-room-studio.webp) |
 
+**Çalışırken:** peri masasından kalkıp kanat çırparak süzülüyor, yardımcı tavşanlar uyanıp işe koyuluyor.
+
+![Workshop odasında çalışan peri ve tavşanlar](docs/images/3d-working-workshop.webp)
+
+| 3D: dört peri çalışıyor | 2D: çalışan periler |
+| --- | --- |
+| ![3D çalışma](docs/images/3d-working-overview.webp) | ![2D çalışma](docs/images/2d-working.webp) |
+
+> Public demo hiçbir ajanı çalıştırmaz; bu üç görsel için tarayıcıda geçici, sentetik bir test verisi kullanıldı.
+
 **2D dünya:** aynı periler, aynı renkler; WebGL olmadan.
 
 ![2D dünya](docs/images/2d-world.webp)

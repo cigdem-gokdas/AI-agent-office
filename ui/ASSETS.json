@@ -356,6 +356,24 @@
       "license": "CC0-1.0",
       "creator": "Quaternius",
       "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "path": "docs/images/2d-working.webp",
+      "sha256": "a14a96339664affd935e54c8586ba89774e8896d79774bb975578dd2a00d8652",
+      "origin": "Screenshot of this repository's public demo with a temporary in-browser test fixture (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "docs/images/3d-working-overview.webp",
+      "sha256": "142cf409f5ee052227cfbb07589d6eba1bfedb67cbbf3d674b7cdf653a9feb79",
+      "origin": "Screenshot of this repository's public demo with a temporary in-browser test fixture (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
+    },
+    {
+      "path": "docs/images/3d-working-workshop.webp",
+      "sha256": "b033d27522ff76840202fbe38a86ca89c96ed704ba5dbc3bb3a854c6682f56d0",
+      "origin": "Screenshot of this repository's public demo with a temporary in-browser test fixture (synthetic data only)",
+      "rights": "Published at owner request; not claimed third-party CC0"
     }
   ],
   "excluded": "Private photos, screenshots, source references, unused historical models, brand logos and uncertain rights omitted."
