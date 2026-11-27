@@ -19,3 +19,9 @@ Still excluded and not paraphrased: agent instruction files, skills, prompts, pr
 Published: the complete current 3D scene (`ui/src/scene/`), including the procedural chibi fairies (painted canvas face, leaf-petal gown, dragonfly wings, star wand), the treehouse room decor (`CozyNook`, `flora`, round branch windows), the bloom/vignette effect layer, the shared 2D/agent-card vector fairy (`ChibiFairy`), the camera fix that keeps a focused room beside the open panel, nine pinned Quaternius CC0 nature models with their ten shared textures and licence, and README screenshots captured from this repository's own demo build (synthetic data only). New dependencies: `@react-three/postprocessing` (MIT) and `postprocessing` (Zlib, reviewed and added to the permissive licence list).
 
 Still excluded: agent instructions, skills, prompts, private configuration, the Go engine, model/MCP/bridge/chat backend code, the private room logos (third-party trademarks), the private office artwork used by the private 2D world, the private project's dev-only visual lab, and all keys, tokens, pairing files, personal data and local state. Private agent IDs remain mapped to the public synthetic catalogue IDs.
+
+## 2026-11-27 Mobile security checks
+
+Published: a standalone read-only static checker (`mobilecheck/`, `cmd/mobile-check/`) with the generic configuration, secret-pattern and sensitive-permission rules, synthetic tests and `docs/MOBILE_SECURITY_CHECKS.md`. The rule patterns are generic and publicly known.
+
+Still excluded: the private audit engine and its scope/grant/journal integration, the Builder–guardian handoff and manifest protocol, agent instructions and skills, private audit reports and any audit results of private projects.

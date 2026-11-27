@@ -15,8 +15,8 @@
     },
     {
       "path": "EXCLUSIONS.md",
-      "bytes": 4076,
-      "sha256": "c85a9577458b4ad9271cf894ec836b2e43def9dcbe5c51841a0b0f66e653ff32"
+      "bytes": 4618,
+      "sha256": "1edfd78cfe951be695c54e3be82c8e14384d96ac909317b7d2de796ffcbc2bfb"
     },
     {
       "path": "PUBLIC_REVIEW.md",
@@ -25,8 +25,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 9002,
-      "sha256": "bb2ec75d564f7eab0ec65ac8e71886b9f0daee1b4548db592a287d350cf70ce7"
+      "bytes": 9597,
+      "sha256": "21430be01e73144ef291cee7ca124fc490577c3bde78a985cd1d1a2019753620"
+    },
+    {
+      "path": "cmd/mobile-check/main.go",
+      "bytes": 670,
+      "sha256": "532056c7950fbd9e10248323f022b6bc169e7e257c1f7ae9bdd852d5164fb811"
+    },
+    {
+      "path": "docs/MOBILE_SECURITY_CHECKS.md",
+      "bytes": 3360,
+      "sha256": "ef5bb7a1658f3c280dcc52cf684ab773cf49f61c249d5593b12866b7b0cec01d"
     },
     {
       "path": "docs/images/2d-agent-card.webp",
@@ -107,6 +117,21 @@
       "path": "go.mod",
       "bytes": 51,
       "sha256": "dbba70d2d7560653bde469778a4119c5a332c721f591a2fe0f159d3cf4f1f715"
+    },
+    {
+      "path": "mobilecheck/mobilecheck_test.go",
+      "bytes": 2681,
+      "sha256": "6ad89720045fe54f6764d7bddb6df183bb1c123321b90aa66253e2b06e2f6d9a"
+    },
+    {
+      "path": "mobilecheck/rules.go",
+      "bytes": 4084,
+      "sha256": "f98e8ff34e91c96f9c7a82fbebcce12caaa5a7b7bb84bbaee64e528213a213d3"
+    },
+    {
+      "path": "mobilecheck/scan.go",
+      "bytes": 3071,
+      "sha256": "8a6555c2f89119b4cd9ecbbb88ad36fd0dfeaa2ffab1275744b840859ae224c8"
     },
     {
       "path": "outbound/reader.go",

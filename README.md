@@ -105,6 +105,7 @@ npm run preview:ui     # Derlemeyi 127.0.0.1:4175'te önizle
 npm test               # Frontend, arayüz ve güvenlik testleri
 npm run typecheck:ui   # TypeScript kontrolü
 go test ./...          # Genel Go bileşenleri
+go run ./cmd/mobile-check yol/uygulama   # Mobil uygulama güvenlik kontrolü
 python3 scripts/check-release.py   # Yayın envanteri ve gizlilik kontrolü
 ```
 
@@ -115,6 +116,10 @@ Kimse bu depodan benim Claude'umu veya hesaplarımı kullanamaz; çünkü bunun 
 `frontend/` ve `transport/` altındaki eski, genel yerel-oturum bileşenleri (taşıma ve istemci taslağı) bu demo tarafından kullanılmaz; karşılarında bir backend olmadan hiçbir şey yapmazlar.
 
 Ajanların bilgisayarımda serbestçe dolaşmasını istemiyorum: elle başlatma, yerel kayıtlar, sınırlı izinler ve ayrı onay/uygulama durumları kullanıyorum. Testler güvenlik garantisi veya sertifika değil. Yayın sınırları: [EXCLUSIONS.md](EXCLUSIONS.md), inceleme notları: [PUBLIC_REVIEW.md](PUBLIC_REVIEW.md).
+
+## Mobil uygulama güvenlik kontrolleri
+
+Bir mobil (Flutter/Android/iOS) veya web uygulaması yazıldıktan sonra koda hangi güvenlik açılarından bakıldığını [mobilecheck/](mobilecheck/) gösterir: debug ve şifresiz HTTP ayarları, iOS ATS istisnaları, kapatılmış sertifika doğrulaması, `eval`, joker CORS, koda gömülü anahtar/token/şifreler ve hassas Android izinleri. Ne kontrol edildiği ve neyin kapsam dışında kaldığı: [docs/MOBILE_SECURITY_CHECKS.md](docs/MOBILE_SECURITY_CHECKS.md).
 
 ## Teknoloji
 
