@@ -1,77 +1,84 @@
-"""The look of all my READMEs: a violet night, one warm spotlight, and a subject made of dots.
+# ruff: noqa
+"""The look of all my READMEs: things drawn as dots, standing on the page itself. No frames, no coloured
+backgrounds. Violet belongs to the crocus only. Words are in the page's own black or white.
 
 Needs readmath (github.com/cigdem-gokdas/readmath): READMATH=/path/to/readmath/skills/readmath/scripts
 """
 import copy, math, os, sys
+from html import escape
 from pathlib import Path
 sys.path.insert(0, os.environ["READMATH"])
-from readmath import maths as M, parts, render, themes
+from readmath import maths as M, render, themes
 from readmath import type as ty
+from readmath.things import CORAL, SAFFRON, TEAL, GREEN, SKIN, INK, PAPER, BROWN, WOOD, STEEL, SKY, architecture, say, thing
 
-NIGHT, LAMP, CREAM, LILAC = "#1b1036", "#ffc861", "#fff6e4", "#d5c8f2"
-SAFFRON, GREEN = ("#ffb02e",), ("#2f8a6a", "#6fd3a8")
-PETAL, DEEP, SKIN = ("#7d5be0", "#c9b2ff"), ("#4d35a0", "#9a7cf0"), ("#e8b48a", "#ffdcbc")
-INK, PAPER = (NIGHT,), ("#fff1cf",)
-INKS = (PETAL, SAFFRON, DEEP, GREEN, SKIN, INK, PAPER)      # colour numbers for every subject
-THEME = themes("#7a4de0", accent="#ffb02e", fonts="art")["dark"]
-STAGE = copy.copy(THEME); STAGE.bg, STAGE.panel, STAGE.line = NIGHT, "#2a1c50", "#6d5aa8"      # diagrams and charts on the night
+# (base, light) of every colour a subject can have: pastels from readmath, and violet for the flower only
+PETAL, DEEP = ("#6a45d1", "#c9b2ff"), ("#4d35a0", "#9a7cf0")
+THINGS = [CORAL, SAFFRON, TEAL, GREEN, SKIN, INK, PAPER, BROWN, WOOD, STEEL, SKY]      # colour numbers of a subject: 0 to 10
+FLOWER = [PETAL, SAFFRON, DEEP, *THINGS[3:]]
 
-
-def night(s): s.rect(0, 0, s.w, s.h, NIGHT, 22)
-
-
-def lamp(s, box, delay=0):
-    """The spotlight: a cone of light and the round pool it makes on the floor."""
-    x, y, w, h = box; c, floor = x + w / 2, y + h - 12
-    s.style("@keyframes lamp{0%{opacity:0}30%{opacity:.8}45%{opacity:.2}}.lamp{animation:lamp .9s ease-out backwards}")
-    with s.group(class_="lamp", style=f"animation-delay:{delay}s"):
-        s.path([(c - w * .13, 0), (c + w * .13, 0), (c + w * .5, floor), (c - w * .5, floor)], LAMP, close=True, opacity=.1)
-        s.path([(c + w * .52 * math.cos(i * math.pi / 30), floor + 11 * math.sin(i * math.pi / 30)) for i in range(60)], LAMP, close=True, opacity=.16)
+THEMES = themes("#b45f06", accent="#ffb02e", fonts="art")
+for mode, ink, dim, glow, bg in (("light", "#1f2328", "#59636e", "#9a5b00", "#ffffff"), ("dark", "#f0f6fc", "#9198a1", "#ffb84d", "#0d1117")):
+    t = THEMES[mode]; t.ink, t.dim, t.glow, t.bg, t.panel, t.main = ink, dim, glow, bg, bg, glow
 
 
-def dots(s, make, box, cell=4.6, frames=1, delay=.5, step=.16):
-    """Print a subject as dots. make(t) goes from 0 to 1; with frames > 1 it grows on stage and stays finished."""
+def dots(s, make, box, inks=THINGS, cell=4.4, frames=1, delay=.2, step=.16):
+    """Print a subject: every part a clean pastel shape, lit by dots. The same on light and dark pages.
+    make(t) goes from 0 to 1; with frames > 1 it grows once and stays finished."""
+    page, s.t = s.t, copy.copy(s.t); s.t.mode = "dark"
     s.style("@keyframes on{0%,99.9%{opacity:1}to{opacity:0}}@keyframes off{0%,99.9%{opacity:0}}.on{opacity:0;animation:on 1s}.off{animation:off 1s backwards}")
     for i in range(frames):
-        last = i == frames - 1; t = 1 if last else i / (frames - 1)
+        last = i == frames - 1; f = make(1 if last else i / (frames - 1)); flat = [q[3] is not None and not callable(q[3]) for q in f.layers]
         css = f"animation-duration:{delay + i * step:.2f}s" if last else f"animation-duration:{step}s;animation-delay:{delay + i * step:.2f}s"
-        with s.group(class_="off" if last else "on", style=css): M.draw_halftone(s, make(t), box, cell=cell, colors=INKS, paper=NIGHT)
+        with s.group(**({"class_": "off" if last else "on", "style": css} if frames > 1 else {})):
+            f(99, 99); A = f.areas; meet = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+            late = [flat[k] and not any(meet(A[k], A[j]) and not flat[j] for j in range(k + 1, len(flat))) for k in range(len(flat))]      # flat marks on top stay clean of dots
+            def lay(k): q = f.layers[k]; c = inks[q[1]]; s.path(M._edge(f, k, box), M.mix(c[0], c[1], min(1, q[3])) if flat[k] and q[1] != 5 else c[0], fill_rule="evenodd")
+            for k in range(len(flat)): late[k] or lay(k)
+            g = M.Scene(f.view, 0, (-.5, .62, .6)); g.layers = [(a, b, c, (lambda x, y: -1) if z else e, 0) for (a, b, c, e, _), z in zip(f.layers, flat)]
+            M.draw_halftone(s, g, box, cell=cell, colors=[(c[1],) for c in inks])
+            for k in range(len(flat)): late[k] and lay(k)
+    s.t = page
 
 
-def words(s, title, line, x, y, limit, note=""):
-    s.text(title, x, y, 44, CREAM, "display", limit=limit, on=NIGHT); y += 40
-    for ln in ty.wrap(line, 17, s.face("body"), limit): s.text(ln, x, y, 17, LILAC, on=NIGHT); y += 26
-    if note: s.text(note, x, y + 14, 14, SAFFRON[0], limit=limit, on=NIGHT)
+def wrap(s, line, size, limit):
+    """Lines of even length, so no single word is left alone."""
+    f = s.face("body"); best = ty.wrap(line, size, f, limit); n = len(best)
+    while limit > 120 and len(q := ty.wrap(line, size, f, limit - 10)) == n: limit -= 10; best = q
+    return best
 
 
-def hero(title, line, make, note="", frames=1):
-    """The cover of every README: words on the left, the subject on stage. On phones the stage is on top."""
+def hero(title, line, make, note="", frames=1, inks=THINGS):
+    """The top of every README: words on the left, the drawing on the right. On phones the drawing comes first."""
     def draw(s):
-        night(s); box = (70, 10, 300, 300) if s.mobile else (520, 8, 280, 284)
-        lamp(s, box); dots(s, make, (box[0] + 8, box[1], box[2] - 16, box[3] - 6), frames=frames)
-        words(s, title, line, *((28, 372, 384) if s.mobile else (40, 122, 440)), note)
+        box = (70, 6, 300, 300) if s.mobile else (548, 4, 292, 292); x, y, limit = (4, 366, 432) if s.mobile else (4, 126, 500)
+        dots(s, make, box, inks, frames=frames)
+        say(s, title, x, y, 46, "ink", "display", limit=limit); y += 42
+        for ln in wrap(s, line, 18, limit): say(s, ln, x, y, 18, "dim"); y += 27
+        if note: say(s, note, x, y + 12, 15, "glow", "bold", limit=limit)
     return draw
 
 
-def shot(png, line, big=False, ratio=.625):
-    """A real screenshot on the stage, with one line that says what happens on it."""
-    def draw(s):
-        night(s); m = 20 if big else 14; size = 17 if big else 15
-        parts.frame(s, (m, m, s.w - 2 * m, (s.w - 2 * m) * ratio), png, "plain", limit_kb=400)
-        s.text(line, m + 4, s.h - (18 if big else 15), size, CREAM, limit=s.w - 2 * m - 8, on=NIGHT)
-    return draw
-
-
-def diagram(nodes, edges, **k):
-    def draw(s):
-        s.t = STAGE; night(s); parts.flow(s, (22, 22, s.w - 44, s.h - 44), nodes, edges, **k)
-    return draw
+TAGS = {}      # (folder, name) -> the tag for the README
 
 
 def save(draw, name, size, mobile, label, out="art"):
-    """One night for light and dark pages, so two files: desktop and phone."""
-    render(draw, name, {"dark": THEME}, size, out, label, mobile)
-    for tail in ("", "-mobile") if mobile else ("",): Path(out, f"{name}{tail}-dark.svg").replace(Path(out, f"{name}{tail}.svg"))
-    from html import escape
-    if not mobile: return f'<img src="{out}/{name}.svg" width="{size[0]}" alt="{escape(label, quote=True)}">'
-    return f'<picture>\n  <source media="(max-width: 600px)" srcset="{out}/{name}-mobile.svg">\n  <img src="{out}/{name}.svg" width="{size[0]}" alt="{escape(label, quote=True)}">\n</picture>'
+    """Light and dark page, desktop and phone."""
+    TAGS[out, name] = tag = render(draw, name, THEMES, size, out, label, mobile); return tag
+
+
+def pic(src, name, label, width=860, out="art"):
+    """A real screenshot, exactly as it is."""
+    TAGS[out, name] = tag = f'<img src="{src}" width="{width}" alt="{escape(label, quote=True)}">'; return tag
+
+
+def bars(title, note, rows, top, fmt, mark=None):
+    """rows: (name, value, colour). mark: (value, words) draws a dashed limit."""
+    def draw(s):
+        say(s, title, 4, 30, 18 if s.mobile else 21, "ink", "bold", limit=s.w - 8); y = 66
+        if note: say(s, note, 4, 54, 14, "dim"); y = 90
+        x0 = 4 if s.mobile else 330 if max(len(r[0]) for r in rows) > 22 else 190; full = s.w - x0 - 84; y0 = y
+        for name, v, c in rows:
+            say(s, name, 4, y - 7 if s.mobile else y + 14, 15); w = max(full * v / top, 10); s.rect(x0, y, w, 18, c[0], min(9, w / 2)); say(s, fmt(v), x0 + w + 10, y + 14, 15, "ink", "bold"); y += 58 if s.mobile else 40
+        if mark: x = x0 + full * mark[0] / top; s.line(x, y0 - 6, x, y - 10, "dim", 1.5, dash="4 4"); say(s, mark[1], x, y + 8, 14, "dim", "body", "end" if s.mobile else "middle")
+    return draw

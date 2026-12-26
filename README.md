@@ -1,6 +1,8 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="art/hero-mobile.svg">
-  <img src="art/hero.svg" width="860" alt="AI Agent Office. Yapay zekâ ekibimi bir peri ofisi olarak hayal ettim: on oda, on peri. 2D ve 3D arayüz demosu. Sahne ışığı altında, asasını kaldıran kanatlı bir peri.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/hero-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg">
+    <img src="art/hero-light.svg" width="860" alt="AI Agent Office. Yapay zekâ ekibimi bir peri ofisi olarak hayal ettim: on oda, on peri. 2D ve 3D arayüz demosu. Asasını kaldıran kanatlı bir peri.">
 </picture>
 
 # AI Agent Office
@@ -9,15 +11,12 @@ Derslerimi, projelerimi ve fikirlerimi toparlayan yapay zekâ ekibim için tasar
 
 Bu depo **herkese açık demo**. Sentetik veriyle çalışır, hiçbir ajanı başlatmaz ve internete bağlanmaz. Ajanları yöneten asıl sistem bilgisayarımda, burada değil.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="art/genel-mobile.svg">
-  <img src="art/genel.svg" width="860" alt="3D genel bakış: dev bir ağacın dallarına kurulmuş on ağaç ev odası">
-</picture>
+<img src="docs/images/3d-overview.webp" width="860" alt="3D genel bakış: dev bir ağacın dallarına kurulmuş on ağaç ev odası">
 
 ## Neler var?
 
-<img src="art/iki-boyut.svg" width="424" alt="2D dünya: sabit bir ızgarada on oda ve on peri"> <img src="art/kart.svg" width="424" alt="Gallery perisinin ajan kartı; canlı veri olmadığı için sayılar bilinmiyor yazıyor">
-<img src="art/oda.svg" width="424" alt="Library odası: kitaplıklar, kara tahta ve masasındaki peri"> <img src="art/calisma.svg" width="424" alt="Workshop odasında çalışan peri ve yardımcı tavşanlar, sentetik test verisiyle">
+<img src="docs/images/2d-world.webp" width="424" alt="2D dünya: sabit bir ızgarada on oda ve on peri"> <img src="docs/images/2d-agent-card.webp" width="424" alt="Gallery perisinin ajan kartı; canlı veri olmadığı için sayılar bilinmiyor yazıyor">
+<img src="docs/images/3d-room-library.webp" width="424" alt="Library odası: kitaplıklar, kara tahta ve masasındaki peri"> <img src="docs/images/3d-working-workshop.webp" width="424" alt="Workshop odasında çalışan peri ve yardımcı tavşanlar, sentetik test verisiyle">
 
 | | 2D (varsayılan) | 3D |
 |---|---|---|
@@ -67,8 +66,10 @@ Bunlar özel sistemimde tanımladığım roller. Hepsi henüz çalışan birer u
 ## Nasıl çalışır?
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/akis-mobile.svg">
-  <img src="art/akis.svg" width="860" alt="Akış: sentetik oda kataloğu durumu besler. Aynı durum 2D dünyada SVG perilerle, istenince yüklenen 3D dünyada Three.js ile çizilir. İkisinden de ajan kartına, oradan sabit demo cevabı veren sohbete geçilir.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/akis-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/akis-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/akis-dark.svg">
+    <img src="art/akis-light.svg" width="860" alt="Akış: sentetik oda kataloğu durumu besler. Aynı durum 2D dünyada SVG perilerle, istenince yüklenen 3D dünyada Three.js ile çizilir. İkisinden de ajan kartına, oradan sabit demo cevabı veren sohbete geçilir.">
 </picture>
 
 - **İki dünya, tek veri.** 2D ve 3D aynı kataloğu ve aynı peri paletlerini kullanır.
