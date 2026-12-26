@@ -25,58 +25,48 @@
     },
     {
       "path": "README.md",
-      "bytes": 5424,
-      "sha256": "6972c60bc8f1fea06382a309c31cf7b3474ee084028f9a9746185f212ce375e1"
+      "bytes": 5789,
+      "sha256": "b12fb7e307b9d736be2920f82820219aab6052b7dc92b94d315a30cd0b378369"
     },
     {
-      "path": "art/akis-mobile.svg",
-      "bytes": 21845,
-      "sha256": "fd30295fd20ab7c7a89d0da8a1e2f77be54bc86795695059fc14e753b40d26a0"
+      "path": "art/akis-dark.svg",
+      "bytes": 23890,
+      "sha256": "c73465810670cfe2ae4b3abacb028c9ff9b18e3ae7dec800a1efcd1fdca0e950"
     },
     {
-      "path": "art/akis.svg",
-      "bytes": 21951,
-      "sha256": "903f2e4c6fe134ad5e0981c9fd3f5ce9c7e10d0bb705d8d29383c3b69d2236d4"
+      "path": "art/akis-light.svg",
+      "bytes": 23890,
+      "sha256": "d3d4397b2d734d1f314debebb19d40b793faafa830d0c8e7e404e00b6f673912"
     },
     {
-      "path": "art/calisma.svg",
-      "bytes": 233679,
-      "sha256": "9ce7f3f4887f1fc38b9eefcb6c775a44fe0d5e0ea5f0bbd127a4c72d2805c73c"
+      "path": "art/akis-mobile-dark.svg",
+      "bytes": 23571,
+      "sha256": "f37baa8a3b858e2a826ba7c5b37f73ffda50f91332b608f42e26c28ed276f4c9"
     },
     {
-      "path": "art/genel-mobile.svg",
-      "bytes": 357860,
-      "sha256": "cc479908c8a631f0233e6569a92d701a0b01951fe5ffdd0da8f18ab7317f7912"
+      "path": "art/akis-mobile-light.svg",
+      "bytes": 23571,
+      "sha256": "025ff5712a73bf528a08cc7acd93dce8554a226f9623abbcac1a51959941eaad"
     },
     {
-      "path": "art/genel.svg",
-      "bytes": 357866,
-      "sha256": "ef2aee8faa7105b1d828c550332c2ef92e75bcd621b7d7e8b37183634b31e6e6"
+      "path": "art/hero-dark.svg",
+      "bytes": 145313,
+      "sha256": "47e02bbc8352e3b638408000fc117ef29aa2c23b68c4d6abebcb1d50efcae127"
     },
     {
-      "path": "art/hero-mobile.svg",
-      "bytes": 93804,
-      "sha256": "a7201d27245a148066c7f46c187d8794d435fdde7357e52537f17c4e6f1dcf8e"
+      "path": "art/hero-light.svg",
+      "bytes": 145313,
+      "sha256": "3a07aa6d13b890706f8cda6da84b189a2f6c806af439c2642e2f36922f5dec87"
     },
     {
-      "path": "art/hero.svg",
-      "bytes": 85099,
-      "sha256": "b08b0dc71cf4412d30ca2f61aa056320ac283bef19143e5b5df4c852b720b7e2"
+      "path": "art/hero-mobile-dark.svg",
+      "bytes": 150586,
+      "sha256": "f0dad2916d9db4b2fa7068f415cfdf8bb693da82be46bfb92860f5cf394041c8"
     },
     {
-      "path": "art/iki-boyut.svg",
-      "bytes": 244214,
-      "sha256": "b19da4c14983005ab50a4749c3319dcada7726194062ae75b6f3e09413aa558c"
-    },
-    {
-      "path": "art/kart.svg",
-      "bytes": 220916,
-      "sha256": "b869826ef3dbf66d0115ad6fa5dd57b25c702ccbe4d8176c689ed85058dd4b15"
-    },
-    {
-      "path": "art/oda.svg",
-      "bytes": 277482,
-      "sha256": "26079edc981442ca5adb0642529c5afe3d09c8f098fea5a341ee6a1fa106f1b8"
+      "path": "art/hero-mobile-light.svg",
+      "bytes": 150586,
+      "sha256": "47147bbe4c1e6e8dbf414af221d6f14ee1b87414547a3c89f149cb2a1f857d56"
     },
     {
       "path": "cmd/mobile-check/main.go",
@@ -210,13 +200,13 @@
     },
     {
       "path": "tools/readme_art.py",
-      "bytes": 4177,
-      "sha256": "485c1ef6731d2a7c7a9787c6add7e716619f48c1792b6fbdfd4b3c963303aee8"
+      "bytes": 3471,
+      "sha256": "aab90b17c7fdfafbb34d4c7c947750f1e58444b555b867d23a1b0d851493b613"
     },
     {
       "path": "tools/readme_style.py",
-      "bytes": 4338,
-      "sha256": "5d7bf8c67e5d294ce2613bd92f14d2c5232523684d83bc4fb038f9566a288cbb"
+      "bytes": 5237,
+      "sha256": "e61b0fccd11417c9d9725c068333f4f1a8d028d343c7c600788a689a5dc95c13"
     },
     {
       "path": "transport/transport.go",
