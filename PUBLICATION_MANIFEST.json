@@ -200,13 +200,8 @@
     },
     {
       "path": "tools/readme_art.py",
-      "bytes": 3471,
-      "sha256": "aab90b17c7fdfafbb34d4c7c947750f1e58444b555b867d23a1b0d851493b613"
-    },
-    {
-      "path": "tools/readme_style.py",
-      "bytes": 5237,
-      "sha256": "e61b0fccd11417c9d9725c068333f4f1a8d028d343c7c600788a689a5dc95c13"
+      "bytes": 3654,
+      "sha256": "cb544f069df080952dbcda64f4076b16413c039854724d6b8f563abc856e625a"
     },
     {
       "path": "transport/transport.go",
